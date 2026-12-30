@@ -1,6 +1,6 @@
 # ClipEx – instrukcja
 
-ClipEx (Clipboard Extended) pamięta wszystko, co kopiujesz, i pozwala to wkleić ponownie. Działa w tle, a jego ikona jest przy zegarze.
+ClipEx (Clipboard Extended) pamięta wszystko, co kopiujesz, i pozwala to wkleić ponownie. Działa w tle, a jego ikona jest przy zegarze. Program jest po polsku, gdy Windows jest po polsku, a w innym wypadku po angielsku. Język zmienisz w ustawieniach.
 
 ## Instalacja
 
@@ -70,7 +70,7 @@ Lewy przycisk pokazuje historię. Prawy otwiera menu: wstrzymanie zapamiętywani
 
 ## Dla administratora
 
-Instalacja cicha: `ClipEx-1.3.0-instalator.exe /S`. Dodatkowe opcje to `/AUTOSTART`, `/PULPIT` i `"/D=C:\folder"`. Użycie `/S` oznacza zgodę na licencję.
+Instalacja cicha: `ClipEx-1.4.0-instalator.exe /S`. Dodatkowe opcje to `/AUTOSTART`, `/PULPIT`, `/LANG=pl` lub `/LANG=en` i `"/D=C:\folder"`. Użycie `/S` oznacza zgodę na licencję.
 
 ## O programie
 

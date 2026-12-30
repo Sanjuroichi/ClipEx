@@ -12,6 +12,7 @@ C#, WPF, .NET 10, bez zewnętrznych bibliotek. Instalator jest w C# na .NET Fram
 | `src/Model.cs` | wpis, treść wpisu, ustawienia i ich wartości domyślne |
 | `src/PopupWindow.xaml(.cs)` | okno historii i jego klawisze |
 | `src/SettingsWindow.xaml(.cs)`, `src/EditorWindow.xaml(.cs)` | ustawienia, edycja wpisu |
+| `src/Lang.cs` | język; `Lang.T("polski", "angielski")`, w XAML `{l:T 'polski', 'angielski'}` |
 | `src/Native.cs`, `src/Hotkeys.cs`, `src/Theme.cs` | WinAPI, skróty, kolory |
 | `instalator/Instalator.cs` | instalator; bez dołączonej paczki ten sam kod to `Odinstaluj.exe` |
 
@@ -47,8 +48,8 @@ Nie włączaj `PublishSingleFile`: taka wersja zawieszała się przy starcie, pr
 
 Do wersji 1.2.0 program nazywał się Klipo. Instalator zamyka i odinstalowuje Klipo, a ClipEx przy pierwszym starcie przenosi `%APPDATA%\Klipo` do `%APPDATA%\ClipEx`. Import nadal czyta pliki `.klipo`.
 
-## Stan testów wersji 1.3.0
+## Stan testów wersji 1.4.0
 
-Testy skryptowe na Windows 10: okno, przypinanie, instalator i przejście z Klipo. Także zapamiętywanie, eksport, import i autostart. Wklejanie do innego programu sprawdzono w wersji 1.0.0. Skrypty były jednorazowe i nie ma ich w projekcie.
+Testy skryptowe na Windows 10: okno, przypinanie, instalator i przejście z Klipo, program i instalator w obu językach. Także zapamiętywanie, eksport, import i autostart. Wklejanie do innego programu sprawdzono w wersji 1.0.0. Skrypty były jednorazowe i nie ma ich w projekcie.
 
 Niesprawdzone: Windows 11, kilka monitorów o różnym skalowaniu, prawdziwe ponowne logowanie, otwieranie stron i wyszukiwarki, usuwanie historii przy odinstalowaniu.

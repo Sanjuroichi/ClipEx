@@ -2,6 +2,13 @@
 
 Najnowsza wersja jest na górze. Numeracja: główna.funkcje.poprawki.
 
+## 1.4.0 – 2026-12-30
+
+### Dodane
+- Angielska wersja programu i instalatora. Język jest dobierany do Windows, a w ustawieniach można go zmienić bez ponownego uruchamiania.
+- Angielska instrukcja i licencja, także w folderze programu.
+- Parametry instalatora: `/LANG=pl`, `/LANG=en` i `/DESKTOP` (to samo co `/PULPIT`).
+
 ## 1.3.0 – 2026-12-30
 
 ### Zmienione

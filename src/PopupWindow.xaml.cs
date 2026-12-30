@@ -23,42 +23,42 @@ public sealed class Row(ClipItem item, int index)
     public Visibility SwatchVisible => item.ColorCode != null ? Visibility.Visible : Visibility.Collapsed;
     public bool Pinned => item.Pinned;
     public double PinAngle => item.Pinned ? 0 : -90;
-    public string PinHint => item.Pinned ? "Odepnij" : "Przypnij jako stały";
+    public string PinHint => item.Pinned ? Lang.T("Odepnij", "Unpin") : Lang.T("Przypnij jako stały", "Pin");
     public ImageSource? Thumb => item.Kind == ClipKind.Image && App.Current.Store.GetThumb(item) is { } b ? ClipboardService.Decode(b) : null;
     public string Meta => string.Join(" · ", new[] { Ago(item.Time), item.Source, Size() }.Where(x => !string.IsNullOrEmpty(x)));
 
     string Size() => item.Kind switch
     {
-        ClipKind.Text => $"{item.Length:N0} zn.",
-        ClipKind.Files => $"plików: {item.Length}",
+        ClipKind.Text => Lang.T($"{item.Length:N0} zn.", $"{item.Length:N0} chars"),
+        ClipKind.Files => Lang.T($"plików: {item.Length}", $"files: {item.Length}"),
         _ => item.Title != null ? $"{item.Width} × {item.Height}" : ""
     };
 
     static string Ago(DateTime t)
     {
         var d = DateTime.Now - t;
-        if (d.TotalMinutes < 1) return "przed chwilą";
-        if (d.TotalMinutes < 60) return $"{(int)d.TotalMinutes} min temu";
-        if (t.Date == DateTime.Today) return $"dziś {t:HH:mm}";
-        return t.Date == DateTime.Today.AddDays(-1) ? $"wczoraj {t:HH:mm}" : $"{t:dd.MM.yyyy HH:mm}";
+        if (d.TotalMinutes < 1) return Lang.T("przed chwilą", "just now");
+        if (d.TotalMinutes < 60) return Lang.T($"{(int)d.TotalMinutes} min temu", $"{(int)d.TotalMinutes} min ago");
+        if (t.Date == DateTime.Today) return Lang.T($"dziś {t:HH:mm}", $"today {t:HH:mm}");
+        return t.Date == DateTime.Today.AddDays(-1) ? Lang.T($"wczoraj {t:HH:mm}", $"yesterday {t:HH:mm}") : Lang.T($"{t:dd.MM.yyyy HH:mm}", $"{t:yyyy-MM-dd HH:mm}");
     }
 }
 
 public partial class PopupWindow : Window
 {
-    const string Hints = "Enter wklej   Shift+Enter bez formatowania   Ctrl+Enter tylko kopiuj   F1 skróty";
-    static readonly (string Key, string Text)[] Shortcuts =
+    static string Hints => Lang.T("Enter wklej   Shift+Enter bez formatowania   Ctrl+Enter tylko kopiuj   F1 skróty", "Enter paste   Shift+Enter no formatting   Ctrl+Enter copy only   F1 shortcuts");
+    static (string Key, string Text)[] Shortcuts =>
     [
-        ("1–9, 0", "wklej wpis o tym numerze"), ("litery", "szukaj (bez polskich znaków też działa)"),
-        ("Ctrl+F lub /", "szukaj frazy zaczynającej się cyfrą"), ("Alt+1–9, 0", "wklej numer w trakcie szukania"),
-        ("↑ ↓ PgUp PgDn", "zmień wpis"), ("Shift+↑ ↓", "zaznacz kilka wpisów"),
-        ("Enter", "wklej (kilka łączy w wiersze)"), ("Shift+Enter", "wklej bez formatowania"),
-        ("Ctrl+Enter", "skopiuj bez wklejania"), ("Tab", "następna zakładka"),
-        ("Delete", "usuń wpis"), ("Ctrl+Z", "przywróć usunięte"),
-        ("Ctrl+P", "przypnij jako stały / odepnij"), ("F2", "edytuj treść i nazwę"),
-        ("Ctrl+N", "nowy wpis stały"), ("Ctrl+O", "otwórz stronę lub folder pliku"),
-        ("Ctrl+G", "szukaj tekstu w internecie"), ("F3", "pokaż lub ukryj podgląd"),
-        ("Ctrl+Delete", "wyczyść historię"), ("Esc", "wyczyść szukanie / zamknij"),
+        ("1–9, 0", Lang.T("wklej wpis o tym numerze", "paste the entry with this number")), (Lang.T("litery", "letters"), Lang.T("szukaj (bez polskich znaków też działa)", "search (accents are optional)")),
+        (Lang.T("Ctrl+F lub /", "Ctrl+F or /"), Lang.T("szukaj frazy zaczynającej się cyfrą", "search for a phrase starting with a digit")), ("Alt+1–9, 0", Lang.T("wklej numer w trakcie szukania", "paste by number while searching")),
+        ("↑ ↓ PgUp PgDn", Lang.T("zmień wpis", "move between entries")), ("Shift+↑ ↓", Lang.T("zaznacz kilka wpisów", "select several entries")),
+        ("Enter", Lang.T("wklej (kilka łączy w wiersze)", "paste (several are joined as lines)")), ("Shift+Enter", Lang.T("wklej bez formatowania", "paste without formatting")),
+        ("Ctrl+Enter", Lang.T("skopiuj bez wklejania", "copy without pasting")), ("Tab", Lang.T("następna zakładka", "next tab")),
+        ("Delete", Lang.T("usuń wpis", "delete the entry")), ("Ctrl+Z", Lang.T("przywróć usunięte", "restore deleted entries")),
+        ("Ctrl+P", Lang.T("przypnij jako stały / odepnij", "pin / unpin")), ("F2", Lang.T("edytuj treść i nazwę", "edit text and name")),
+        ("Ctrl+N", Lang.T("nowy wpis stały", "new pinned entry")), ("Ctrl+O", Lang.T("otwórz stronę lub folder pliku", "open the web page or file's folder")),
+        ("Ctrl+G", Lang.T("szukaj tekstu w internecie", "search the web for the text")), ("F3", Lang.T("pokaż lub ukryj podgląd", "show or hide the preview")),
+        ("Ctrl+Delete", Lang.T("wyczyść historię", "clear the history")), ("Esc", Lang.T("wyczyść szukanie / zamknij", "clear the search / close")),
     ];
 
     readonly App _app = App.Current;
@@ -69,7 +69,7 @@ public partial class PopupWindow : Window
     public PopupWindow()
     {
         InitializeComponent();
-        _app.Store.Changed += () => { if (IsVisible) Refresh(true); };
+        _app.Store.Changed += StoreChanged;
         Deactivated += (_, _) => { if (!_opening) Hide(); };
         foreach (var (k, t) in Shortcuts)
         {
@@ -83,7 +83,17 @@ public partial class PopupWindow : Window
         }
     }
 
-    protected override void OnClosing(CancelEventArgs e) { e.Cancel = true; Hide(); }
+    void StoreChanged() { if (IsVisible) Refresh(true); }
+    bool _discarded;
+    protected override void OnClosing(CancelEventArgs e) { if (_discarded) return; e.Cancel = true; Hide(); }
+
+    /// <summary>Zamyka okno na dobre, gdy zastępuje je nowe w innym języku.</summary>
+    public void Discard()
+    {
+        _app.Store.Changed -= StoreChanged;
+        _discarded = true;
+        Close();
+    }
 
     /// <param name="paste">true – po wyborze wklej do okna, które było aktywne; false – tylko skopiuj.</param>
     public void Open(bool paste)
@@ -141,10 +151,10 @@ public partial class PopupWindow : Window
         var scroll = keep ? Descendant<ScrollViewer>(List) : null;
         double offset = scroll?.VerticalOffset ?? 0;
         List.ItemsSource = rows;
-        Count.Text = rows.Count == _app.Store.Items.Count ? $"Wpisy: {rows.Count}" : $"Wpisy: {rows.Count} z {_app.Store.Items.Count}";
-        Status.Text = _app.Clip.Paused ? "Zapamiętywanie jest wstrzymane" : Hints;
-        Empty.Text = rows.Count > 0 ? "" : words.Length > 0 ? "Nic nie pasuje do szukanej frazy." :
-            tab == 4 ? "Brak wpisów stałych. Ctrl+P przypina zaznaczony wpis, Ctrl+N tworzy nowy." : "Skopiuj coś, a pojawi się tutaj.";
+        Count.Text = rows.Count == _app.Store.Items.Count ? Lang.T($"Wpisy: {rows.Count}", $"Entries: {rows.Count}") : Lang.T($"Wpisy: {rows.Count} z {_app.Store.Items.Count}", $"Entries: {rows.Count} of {_app.Store.Items.Count}");
+        Status.Text = _app.Clip.Paused ? Lang.T("Zapamiętywanie jest wstrzymane", "Recording is paused") : Hints;
+        Empty.Text = rows.Count > 0 ? "" : words.Length > 0 ? Lang.T("Nic nie pasuje do szukanej frazy.", "Nothing matches your search.") :
+            tab == 4 ? Lang.T("Brak wpisów stałych. Ctrl+P przypina zaznaczony wpis, Ctrl+N tworzy nowy.", "No pinned entries. Ctrl+P pins the selected entry, Ctrl+N creates a new one.") : Lang.T("Skopiuj coś, a pojawi się tutaj.", "Copy something and it will appear here.");
         MoveTo(keep ? _cursor : 0, false);
         if (scroll == null) return;
         List.UpdateLayout();
@@ -200,7 +210,7 @@ public partial class PopupWindow : Window
         }
         else
         {
-            PreviewText.Text = item.Excerpt + (item.Kind == ClipKind.Text && item.Length > item.Excerpt.Length ? "\n\n[…] dalszy ciąg zostanie wklejony w całości" : "");
+            PreviewText.Text = item.Excerpt + (item.Kind == ClipKind.Text && item.Length > item.Excerpt.Length ? Lang.T("\n\n[…] dalszy ciąg zostanie wklejony w całości", "\n\n[…] the rest will be pasted in full") : "");
             PreviewText.ScrollToHome();
         }
     }
@@ -208,7 +218,7 @@ public partial class PopupWindow : Window
     async void Pick(IReadOnlyList<ClipItem> items, bool plain, bool copyOnly)
     {
         if (items.Count == 0) return;
-        if (!await _app.Clip.PutAsync(items, plain)) { Status.Text = "Nie udało się: schowek jest zajęty albo tych wpisów nie da się połączyć."; return; }
+        if (!await _app.Clip.PutAsync(items, plain)) { Status.Text = Lang.T("Nie udało się: schowek jest zajęty albo tych wpisów nie da się połączyć.", "That did not work: the clipboard is busy or these entries cannot be combined."); return; }
         var target = _target;
         bool paste = !copyOnly && _app.Settings.AutoPaste && target != IntPtr.Zero;
         if (paste) Native.SetForegroundWindow(target);
@@ -264,7 +274,7 @@ public partial class PopupWindow : Window
         {
             case Key.Escape:
                 if (Search.Text.Length > 0) Search.Text = ""; else Hide();
-                _searchMode = false; Hint.Text = "Szukaj w schowku";
+                _searchMode = false; Hint.Text = Lang.T("Szukaj w schowku", "Search the clipboard");
                 return true;
             case Key.Enter: Pick(Selected, false, false); return true;
             case Key.Up: MoveTo(_cursor - 1, false); return true;
@@ -310,7 +320,7 @@ public partial class PopupWindow : Window
             case Key.C when Search.SelectionLength == 0: Pick(Selected, false, true); return true;
             case Key.F: StartSearch(); return true;
             case Key.P: if (Rows.Count > 0) _app.Store.TogglePin(Selected); return true;
-            case Key.Z: if (_app.Store.Undo()) Status.Text = "Przywrócono usunięte wpisy"; return true;
+            case Key.Z: if (_app.Store.Undo()) Status.Text = Lang.T("Przywrócono usunięte wpisy", "Deleted entries restored"); return true;
             case Key.N: _app.EditItem(null); return true;
             case Key.G: if (Current is { Kind: ClipKind.Text } t) { Hide(); _app.SearchWeb(t.Excerpt); } return true;
             case Key.O: OpenCurrent(); return true;
@@ -322,7 +332,7 @@ public partial class PopupWindow : Window
 
     ClipItem? Current => _cursor < Rows.Count ? Rows[_cursor].Item : null;
     void EditCurrent() { if (Current is { } i) _app.EditItem(i); }
-    public void StartSearch() { _searchMode = true; Hint.Text = "Wpisz szukaną frazę, także od cyfry"; Search.Focus(); Search.SelectAll(); }
+    public void StartSearch() { _searchMode = true; Hint.Text = Lang.T("Wpisz szukaną frazę, także od cyfry", "Type a phrase; it can start with a digit"); Search.Focus(); Search.SelectAll(); }
 
     void CycleTab(int step)
     {
@@ -341,20 +351,20 @@ public partial class PopupWindow : Window
             Hide();
             Process.Start("explorer.exe", $"/select,\"{path}\""); // pokazuje plik w folderze, nie uruchamia go
         }
-        else Status.Text = path != null ? "Tego pliku już nie ma." : "Ten wpis nie jest adresem strony ani plikiem.";
+        else Status.Text = path != null ? Lang.T("Tego pliku już nie ma.", "This file no longer exists.") : Lang.T("Ten wpis nie jest adresem strony ani plikiem.", "This entry is not a web address or a file.");
     }
 
     void Search_TextChanged(object sender, TextChangedEventArgs e)
     {
         if (Hint == null) return;
         Hint.Visibility = Search.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
-        if (Search.Text.Length == 0 && !_searchMode) Hint.Text = "Szukaj w schowku";
+        if (Search.Text.Length == 0 && !_searchMode) Hint.Text = Lang.T("Szukaj w schowku", "Search the clipboard");
         if (IsVisible) Refresh(false);
     }
 
     void Tab_Checked(object sender, RoutedEventArgs e) { if (IsVisible) Refresh(false); }
     void Settings_Click(object sender, RoutedEventArgs e) => _app.OpenSettings();
-    void List_SelectionChanged(object sender, SelectionChangedEventArgs e) { if (List.SelectedItems.Count > 1) Status.Text = $"Zaznaczone: {List.SelectedItems.Count}. Enter wklei je razem."; else if (!_app.Clip.Paused) Status.Text = Hints; }
+    void List_SelectionChanged(object sender, SelectionChangedEventArgs e) { if (List.SelectedItems.Count > 1) Status.Text = Lang.T($"Zaznaczone: {List.SelectedItems.Count}. Enter wklei je razem.", $"Selected: {List.SelectedItems.Count}. Enter pastes them together."); else if (!_app.Clip.Paused) Status.Text = Hints; }
 
     // Wiersze nie przyjmują fokusu (zostaje w polu szukania), więc mysz obsługujemy sami.
     void Row_Down(object sender, MouseButtonEventArgs e)

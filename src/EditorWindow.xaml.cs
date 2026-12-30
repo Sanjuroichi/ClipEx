@@ -15,7 +15,7 @@ public partial class EditorWindow : Window
         var app = App.Current;
         ThemeMode = Theme.Mode(app.Settings.Theme);
         _item = item;
-        Title = item == null ? "Nowy wpis stały" : "Edycja wpisu";
+        Title = item == null ? Lang.T("Nowy wpis stały", "New pinned entry") : Lang.T("Edycja wpisu", "Edit entry");
         if (item != null)
         {
             NameBox.Text = item.Title ?? "";
@@ -23,7 +23,7 @@ public partial class EditorWindow : Window
             {
                 _original = app.Store.GetPayload(item)?.Text ?? "";
                 Body.Text = _original;
-                if (item.Rich) Note.Text = "Zmiana treści usunie formatowanie";
+                if (item.Rich) Note.Text = Lang.T("Zmiana treści usunie formatowanie", "Changing the text removes its formatting");
             }
             else { Body.Visibility = BodyLabel.Visibility = Visibility.Collapsed; SizeToContent = SizeToContent.Height; MinHeight = 0; }
         }
@@ -38,7 +38,7 @@ public partial class EditorWindow : Window
     {
         var store = App.Current.Store;
         bool isText = _item == null || _item.Kind == ClipKind.Text;
-        if (isText && Body.Text.Length == 0) { Note.Text = "Wpisz treść"; Body.Focus(); return; }
+        if (isText && Body.Text.Length == 0) { Note.Text = Lang.T("Wpisz treść", "Enter some text"); Body.Focus(); return; }
         if (_item != null && store.Items.Contains(_item)) store.Edit(_item, NameBox.Text, isText && Body.Text != _original ? Body.Text : null);
         else if (isText)
         {

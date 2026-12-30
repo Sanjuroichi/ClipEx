@@ -36,17 +36,17 @@ public sealed partial class ClipItem
         get
         {
             if (!string.IsNullOrWhiteSpace(Title)) return Title;
-            if (Kind == ClipKind.Image) return $"Obraz {Width} × {Height}";
+            if (Kind == ClipKind.Image) return Lang.T($"Obraz {Width} × {Height}", $"Image {Width} × {Height}");
             if (Kind == ClipKind.Files)
             {
                 var files = Excerpt.Split('\n');
                 var first = Path.GetFileName(files[0].TrimEnd('\\'));
                 if (first.Length == 0) first = files[0];
-                return Length > 1 ? $"{first} i jeszcze {Length - 1}" : first;
+                return Length > 1 ? Lang.T($"{first} i jeszcze {Length - 1}", $"{first} and {Length - 1} more") : first;
             }
             var head = Excerpt.Length > 400 ? Excerpt[..400] : Excerpt;
             head = Spaces().Replace(head, " ").Trim();
-            return head.Length == 0 ? "(same odstępy)" : head;
+            return head.Length == 0 ? Lang.T("(same odstępy)", "(whitespace only)") : head;
         }
     }
 
@@ -108,6 +108,7 @@ public sealed class Settings
     public bool StartAtSecond { get; set; } = true;
     public PopupPosition Position { get; set; } = PopupPosition.Caret;
     public AppTheme Theme { get; set; } = AppTheme.System;
+    public AppLanguage Language { get; set; } = AppLanguage.System;
     public string HotkeyPopup { get; set; } = "Ctrl+Shift+V";
     public string HotkeyPopup2 { get; set; } = "`";
     public string HotkeyFind { get; set; } = "Ctrl+Shift+F3";

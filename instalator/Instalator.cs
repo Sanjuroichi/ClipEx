@@ -16,11 +16,11 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Instalator ClipEx")]
 [assembly: AssemblyProduct("ClipEx")]
-[assembly: AssemblyVersion("1.3.0.0")]
+[assembly: AssemblyVersion("1.4.0.0")]
 
 static class Program
 {
-    public const string Version = "1.3.0", ListFile = "pliki.txt";
+    public const string Version = "1.4.0", ListFile = "pliki.txt";
     const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\ClipEx";
     // Poprzednia nazwa programu (do wersji 1.2.0).
@@ -53,6 +53,11 @@ static class Program
         }
     }
 
+    static bool _polish = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "pl";
+    /// <summary>Tekst w języku Windows albo wybranym parametrem /LANG=pl lub /LANG=en.</summary>
+    public static string T(string pl, string en) { return _polish ? pl : en; }
+    public static string LicenceFile { get { return _polish ? "LICENCJA.txt" : "LICENSE.en.txt"; } }
+
     static string Arg(string[] a, string name)
     {
         var x = a.FirstOrDefault(s => s.StartsWith(name + "=", StringComparison.OrdinalIgnoreCase));
@@ -64,6 +69,8 @@ static class Program
     {
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
+        var lang = Arg(args, "/LANG");
+        if (lang != null) _polish = string.Equals(lang, "pl", StringComparison.OrdinalIgnoreCase);
         bool silent = args.Contains("/S", StringComparer.OrdinalIgnoreCase);
         try
         {
@@ -73,7 +80,7 @@ static class Program
                 // Tryb cichy oznacza zgodę na licencję – opisane w instrukcji.
                 var dir = Arg(args, "/D") ?? DefaultDir;
                 Install(dir);
-                Register(dir, args.Contains("/PULPIT"), args.Contains("/AUTOSTART") ? true : (bool?)null);
+                Register(dir, args.Contains("/PULPIT") || args.Contains("/DESKTOP"), args.Contains("/AUTOSTART") ? true : (bool?)null);
                 return 0;
             }
             Application.Run(new SetupForm());
@@ -96,11 +103,11 @@ static class Program
         dir = Path.GetFullPath(dir);
         var list = Path.Combine(dir, ListFile);
         if (Directory.Exists(dir) && Directory.EnumerateFileSystemEntries(dir).Any() && !File.Exists(list))
-            throw new InvalidOperationException("Folder " + dir + " nie jest pusty i nie zawiera ClipEx. Wybierz inny.");
+            throw new InvalidOperationException(T("Folder " + dir + " nie jest pusty i nie zawiera ClipEx. Wybierz inny.", "The folder " + dir + " is not empty and does not contain ClipEx. Choose another one."));
         var old = OldDir;
         if (old != null)
         {
-            if (string.Equals(old, dir.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("W tym folderze jest Klipo. Wybierz inny, a Klipo zostanie usunięte automatycznie.");
+            if (string.Equals(old, dir.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException(Program.T("W tym folderze jest Klipo. Wybierz inny, a Klipo zostanie usunięte automatycznie.", "This folder contains Klipo. Choose another one and Klipo will be removed automatically."));
             CloseApp(Path.Combine(old, "Klipo.exe"));
         }
         CloseApp(Path.Combine(dir, "ClipEx.exe"));
@@ -163,7 +170,7 @@ static class Program
             using (var k = Registry.CurrentUser.OpenSubKey(OldKey)) if (k == null) return;
             Thread.Sleep(100);
         }
-        throw new InvalidOperationException("ClipEx jest zainstalowany, ale nie udało się usunąć Klipo. Usuń je w Ustawieniach Windows → Aplikacje.");
+        throw new InvalidOperationException(Program.T("ClipEx jest zainstalowany, ale nie udało się usunąć Klipo. Usuń je w Ustawieniach Windows → Aplikacje.", "ClipEx is installed, but Klipo could not be removed. Remove it in Windows Settings → Apps."));
     }
 
     static void Shortcut(string link, string exe)
@@ -172,7 +179,7 @@ static class Program
         dynamic s = shell.CreateShortcut(link);
         s.TargetPath = exe;
         s.WorkingDirectory = Path.GetDirectoryName(exe);
-        s.Description = "Historia schowka";
+        s.Description = Program.T("Historia schowka", "Clipboard history");
         s.Save();
     }
 
@@ -191,7 +198,7 @@ static class Program
         if (!File.Exists(exe) || Running(exe).Count == 0) return;
         Process.Start(new ProcessStartInfo(exe, "--zamknij") { UseShellExecute = false }).WaitForExit(10000);
         for (int i = 0; i < 100 && Running(exe).Count > 0; i++) Thread.Sleep(100);
-        if (Running(exe).Count > 0) throw new InvalidOperationException(Path.GetFileNameWithoutExtension(exe) + " nadal działa. Zamknij go z menu ikony przy zegarze i spróbuj ponownie.");
+        if (Running(exe).Count > 0) throw new InvalidOperationException(Path.GetFileNameWithoutExtension(exe) + Program.T(" nadal działa. Zamknij go z menu ikony przy zegarze i spróbuj ponownie.", " is still running. Close it from its tray icon menu and try again."));
     }
 
     /// <summary>Usuwa tylko pliki, które zapisał instalator. Cudze pliki w folderze zostają.</summary>
@@ -229,10 +236,10 @@ static class Program
         {
             // Program nie może usunąć samego siebie, więc pracuje kopia w folderze tymczasowym.
             dir = Path.GetDirectoryName(Self);
-            if (!File.Exists(Path.Combine(dir, ListFile))) throw new InvalidOperationException("Nie znaleziono instalacji ClipEx w tym folderze.");
+            if (!File.Exists(Path.Combine(dir, ListFile))) throw new InvalidOperationException(Program.T("Nie znaleziono instalacji ClipEx w tym folderze.", "No ClipEx installation was found in this folder."));
             var tmp = Path.Combine(Path.GetTempPath(), "ClipEx-odinstaluj.exe");
             File.Copy(Self, tmp, true);
-            Process.Start(new ProcessStartInfo(tmp, "\"/Z=" + dir + "\"" + (silent ? " /S" : "")) { UseShellExecute = false, WorkingDirectory = Path.GetTempPath() });
+            Process.Start(new ProcessStartInfo(tmp, "\"/Z=" + dir + "\"" + (silent ? " /S" : "") + (_polish ? " /LANG=pl" : " /LANG=en")) { UseShellExecute = false, WorkingDirectory = Path.GetTempPath() });
             return 0;
         }
         bool data = false;
@@ -258,26 +265,26 @@ static class Program
             var d = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ClipEx");
             if (Directory.Exists(d)) Directory.Delete(d, true);
         }
-        if (!silent) MessageBox.Show("ClipEx został odinstalowany." + (data ? "" : "\n\nHistoria i ustawienia zostały na dysku."), "ClipEx");
+        if (!silent) MessageBox.Show(Program.T("ClipEx został odinstalowany.", "ClipEx has been uninstalled.") + (data ? "" : Program.T("\n\nHistoria i ustawienia zostały na dysku.", "\n\nThe history and settings were kept on the disk.")), "ClipEx");
         return 0;
     }
 }
 
 class SetupForm : Form
 {
-    readonly CheckBox _accept = new CheckBox { Text = "&Akceptuję warunki licencji", AutoSize = true, Margin = new Padding(0, 8, 0, 8) };
-    readonly CheckBox _auto = new CheckBox { Text = "&Uruchamiaj razem z Windows", AutoSize = true };
-    readonly CheckBox _desktop = new CheckBox { Text = "&Skrót na pulpicie", AutoSize = true };
+    readonly CheckBox _accept = new CheckBox { Text = Program.T("&Akceptuję warunki licencji", "I &accept the licence terms"), AutoSize = true, Margin = new Padding(0, 8, 0, 8) };
+    readonly CheckBox _auto = new CheckBox { Text = Program.T("&Uruchamiaj razem z Windows", "&Start with Windows"), AutoSize = true };
+    readonly CheckBox _desktop = new CheckBox { Text = Program.T("&Skrót na pulpicie", "&Desktop shortcut"), AutoSize = true };
     readonly TextBox _path = new TextBox { Dock = DockStyle.Fill };
-    readonly Button _browse = new Button { Text = "&Zmień…", AutoSize = true };
-    readonly Button _go = new Button { Text = "&Zainstaluj", AutoSize = true, MinimumSize = new Size(120, 32), Enabled = false };
-    readonly Button _cancel = new Button { Text = "Anuluj", AutoSize = true, MinimumSize = new Size(100, 32) };
+    readonly Button _browse = new Button { Text = Program.T("&Zmień…", "&Change…"), AutoSize = true };
+    readonly Button _go = new Button { Text = Program.T("&Zainstaluj", "&Install"), AutoSize = true, MinimumSize = new Size(120, 32), Enabled = false };
+    readonly Button _cancel = new Button { Text = Program.T("Anuluj", "Cancel"), AutoSize = true, MinimumSize = new Size(100, 32) };
     readonly Label _status = new Label { AutoSize = true, Margin = new Padding(0, 10, 0, 0) };
     bool _busy, _done;
 
     public SetupForm()
     {
-        Text = "Instalacja ClipEx " + Program.Version;
+        Text = Program.T("Instalacja ClipEx ", "ClipEx setup ") + Program.Version;
         Font = new Font("Segoe UI", 9.75f);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(620, 580);
@@ -287,12 +294,12 @@ class SetupForm : Form
         BackColor = SystemColors.Window;
 
         var title = new Label { Text = "ClipEx – Clipboard Extended", Font = new Font("Segoe UI Semibold", 15f), AutoSize = true };
-        var sub = new Label { Text = "Darmowy menedżer schowka, także do firmy. Instalacja tylko dla Twojego konta, bez uprawnień administratora.", AutoSize = true, Margin = new Padding(3, 2, 3, 10) };
-        var lic = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Dock = DockStyle.Fill, BackColor = SystemColors.Window, Text = Program.Resource("LICENCJA.txt").Replace("\r\n", "\n").Replace("\n", "\r\n"), AccessibleName = "Licencja" };
+        var sub = new Label { Text = Program.T("Darmowy menedżer schowka, także do firmy. Instalacja tylko dla Twojego konta, bez uprawnień administratora.", "A free clipboard manager, also for work. Installs for your account only, without administrator rights."), AutoSize = true, Margin = new Padding(3, 2, 3, 10) };
+        var lic = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Dock = DockStyle.Fill, BackColor = SystemColors.Window, Text = Program.Resource(Program.LicenceFile).Replace("\r\n", "\n").Replace("\n", "\r\n"), AccessibleName = Program.T("Licencja", "Licence") };
         var pathRow = new TableLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, ColumnCount = 2, Margin = new Padding(0, 0, 0, 6) };
         pathRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); pathRow.ColumnStyles.Add(new ColumnStyle());
         pathRow.Controls.Add(_path); pathRow.Controls.Add(_browse);
-        _path.Text = Program.DefaultDir; _path.AccessibleName = "Folder instalacji"; _path.Margin = new Padding(3, 5, 3, 3);
+        _path.Text = Program.DefaultDir; _path.AccessibleName = Program.T("Folder instalacji", "Installation folder"); _path.Margin = new Padding(3, 5, 3, 3);
         _auto.Checked = Program.AutostartOn;
         var buttons = new FlowLayoutPanel { FlowDirection = FlowDirection.RightToLeft, Dock = DockStyle.Fill, AutoSize = true };
         buttons.Controls.Add(_cancel); buttons.Controls.Add(_go);
@@ -307,7 +314,7 @@ class SetupForm : Form
         _cancel.Click += (s, e) => Close();
         _browse.Click += (s, e) =>
         {
-            using (var d = new FolderBrowserDialog { Description = "ClipEx zostanie zainstalowany w podfolderze ClipEx." })
+            using (var d = new FolderBrowserDialog { Description = Program.T("ClipEx zostanie zainstalowany w podfolderze ClipEx.", "ClipEx will be installed in a ClipEx subfolder.") })
                 if (d.ShowDialog(this) == DialogResult.OK) _path.Text = Path.Combine(d.SelectedPath, "ClipEx");
         };
         _go.Click += Go;
@@ -327,20 +334,20 @@ class SetupForm : Form
         _busy = true;
         Control[] inputs = { _go, _cancel, _accept, _path, _browse, _auto, _desktop };
         foreach (var c in inputs) c.Enabled = false;
-        _status.Text = "Instaluję…";
+        _status.Text = Program.T("Instaluję…", "Installing…");
         try
         {
             await Task.Run(() => Program.Install(dir));
             Program.Register(dir, _desktop.Checked, _auto.Checked);
             _done = true;
-            _status.Text = "Gotowe. Historię schowka otwiera Ctrl+Shift+V.";
-            _go.Text = "&Uruchom"; _cancel.Text = "&Zamknij";
+            _status.Text = Program.T("Gotowe. Historię schowka otwiera Ctrl+Shift+V.", "Done. Ctrl+Shift+V opens the clipboard history.");
+            _go.Text = Program.T("&Uruchom", "&Run"); _cancel.Text = Program.T("&Zamknij", "&Close");
             _go.Enabled = _cancel.Enabled = true;
             _go.Focus();
         }
         catch (Exception x)
         {
-            _status.Text = "Nie udało się zainstalować.";
+            _status.Text = Program.T("Nie udało się zainstalować.", "Installation failed.");
             foreach (var c in inputs) c.Enabled = true;
             MessageBox.Show(this, x.Message, "ClipEx", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
@@ -350,12 +357,12 @@ class SetupForm : Form
 
 class UninstallForm : Form
 {
-    readonly CheckBox _data = new CheckBox { Text = "&Usuń też historię schowka, wpisy stałe i ustawienia", AutoSize = true, Margin = new Padding(3, 10, 3, 14) };
+    readonly CheckBox _data = new CheckBox { Text = Program.T("&Usuń też historię schowka, wpisy stałe i ustawienia", "&Also delete the clipboard history, pinned entries and settings"), AutoSize = true, Margin = new Padding(3, 10, 3, 14) };
     public bool RemoveData { get { return _data.Checked; } }
 
     public UninstallForm()
     {
-        Text = "Odinstaluj ClipEx";
+        Text = Program.T("Odinstaluj ClipEx", "Uninstall ClipEx");
         Font = new Font("Segoe UI", 9.75f);
         AutoScaleMode = AutoScaleMode.Font;
         FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = MinimizeBox = false;
@@ -363,12 +370,12 @@ class UninstallForm : Form
         AutoSize = true; AutoSizeMode = AutoSizeMode.GrowAndShrink;
         BackColor = SystemColors.Window;
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-        var ok = new Button { Text = "&Odinstaluj", AutoSize = true, MinimumSize = new Size(110, 32), DialogResult = DialogResult.OK };
-        var no = new Button { Text = "Anuluj", AutoSize = true, MinimumSize = new Size(100, 32), DialogResult = DialogResult.Cancel };
+        var ok = new Button { Text = Program.T("&Odinstaluj", "&Uninstall"), AutoSize = true, MinimumSize = new Size(110, 32), DialogResult = DialogResult.OK };
+        var no = new Button { Text = Program.T("Anuluj", "Cancel"), AutoSize = true, MinimumSize = new Size(100, 32), DialogResult = DialogResult.Cancel };
         var b = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.LeftToRight };
         b.Controls.Add(ok); b.Controls.Add(no);
         var t = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, Padding = new Padding(20) };
-        t.Controls.Add(new Label { Text = "Odinstalować ClipEx z tego komputera?", AutoSize = true });
+        t.Controls.Add(new Label { Text = Program.T("Odinstalować ClipEx z tego komputera?", "Uninstall ClipEx from this computer?"), AutoSize = true });
         t.Controls.Add(_data); t.Controls.Add(b);
         Controls.Add(t);
         CancelButton = no;

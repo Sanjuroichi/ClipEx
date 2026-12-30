@@ -1,6 +1,6 @@
 <Window x:Class="ClipEx.SettingsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Ustawienia ClipEx" Width="600" Height="720" MinWidth="520" MinHeight="400" WindowStartupLocation="CenterScreen" Icon="clipex.ico">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:ClipEx"
+        Title="{l:T 'Ustawienia ClipEx', 'ClipEx settings'}" Width="600" Height="720" MinWidth="520" MinHeight="400" WindowStartupLocation="CenterScreen" Icon="clipex.ico">
   <Window.Resources>
     <Style x:Key="H" TargetType="TextBlock"><Setter Property="FontSize" Value="17"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,18,0,8"/></Style>
     <Style x:Key="L" TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Margin" Value="0,0,12,0"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
@@ -10,67 +10,71 @@
     <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,0,24,0">
       <StackPanel>
-        <TextBlock Style="{StaticResource H}" Text="Skróty globalne"/>
-        <TextBlock Style="{StaticResource N}" Text="Kliknij pole i naciśnij skrót. Backspace wyłącza skrót. Klawisz ` działa też bez Ctrl, Alt i Win, ale wtedy nie wpiszesz go w innych programach."/>
+        <TextBlock Style="{StaticResource H}" Text="{l:T 'Skróty globalne', 'Global shortcuts'}"/>
+        <TextBlock Style="{StaticResource N}" Text="{l:T 'Kliknij pole i naciśnij skrót. Backspace wyłącza skrót. Klawisz ` działa też bez Ctrl, Alt i Win, ale wtedy nie wpiszesz go w innych programach.', 'Click a field and press a shortcut. Backspace turns it off. The ` key also works without Ctrl, Alt or Win, but then you cannot type it in other programs.'}"/>
         <Grid x:Name="KeysGrid">
           <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="200"/></Grid.ColumnDefinitions>
           <Grid.RowDefinitions><RowDefinition Height="42"/><RowDefinition Height="42"/><RowDefinition Height="42"/><RowDefinition Height="42"/><RowDefinition Height="42"/><RowDefinition Height="42"/><RowDefinition Height="42"/><RowDefinition Height="42"/><RowDefinition Height="42"/><RowDefinition Height="42"/></Grid.RowDefinitions>
-          <TextBlock Style="{StaticResource L}" Text="Pokaż historię" Grid.Row="0"/>
-          <TextBox x:Name="KPopup" Grid.Column="1" Grid.Row="0" VerticalAlignment="Center" AutomationProperties.Name="Pokaż historię"/>
-          <TextBlock Style="{StaticResource L}" Text="Pokaż historię (drugi skrót)" Grid.Row="1"/>
-          <TextBox x:Name="KPopup2" Grid.Column="1" Grid.Row="1" VerticalAlignment="Center" AutomationProperties.Name="Pokaż historię (drugi skrót)"/>
-          <TextBlock Style="{StaticResource L}" Text="Szukaj w historii" Grid.Row="2"/>
-          <TextBox x:Name="KFind" Grid.Column="1" Grid.Row="2" VerticalAlignment="Center" AutomationProperties.Name="Szukaj w historii"/>
-          <TextBlock Style="{StaticResource L}" Text="Wklej bieżący schowek bez formatowania" Grid.Row="3"/>
-          <TextBox x:Name="KPlain" Grid.Column="1" Grid.Row="3" VerticalAlignment="Center" AutomationProperties.Name="Wklej bieżący schowek bez formatowania"/>
-          <TextBlock Style="{StaticResource L}" Text="Szukaj tekstu ze schowka w internecie" Grid.Row="4"/>
-          <TextBox x:Name="KSearch" Grid.Column="1" Grid.Row="4" VerticalAlignment="Center" AutomationProperties.Name="Szukaj tekstu ze schowka w internecie"/>
-          <TextBlock Style="{StaticResource L}" Text="Otwórz adres strony ze schowka" Grid.Row="5"/>
-          <TextBox x:Name="KUrl" Grid.Column="1" Grid.Row="5" VerticalAlignment="Center" AutomationProperties.Name="Otwórz adres strony ze schowka"/>
-          <TextBlock Style="{StaticResource L}" Text="Wklej przedostatni wpis" Grid.Row="6"/>
-          <TextBox x:Name="KPrevious" Grid.Column="1" Grid.Row="6" VerticalAlignment="Center" AutomationProperties.Name="Wklej przedostatni wpis"/>
-          <TextBlock Style="{StaticResource L}" Text="Wklej ostatni wpis i usuń go (stos)" Grid.Row="7"/>
-          <TextBox x:Name="KPop" Grid.Column="1" Grid.Row="7" VerticalAlignment="Center" AutomationProperties.Name="Wklej ostatni wpis i usuń go (stos)"/>
-          <TextBlock Style="{StaticResource L}" Text="Wklej całą historię od najstarszego" Grid.Row="8"/>
-          <TextBox x:Name="KAll" Grid.Column="1" Grid.Row="8" VerticalAlignment="Center" AutomationProperties.Name="Wklej całą historię od najstarszego"/>
-          <TextBlock Style="{StaticResource L}" Text="Wklej wpis o numerze 1–9, 0 (klawiatura numeryczna)" Grid.Row="9"/>
-          <ComboBox x:Name="Numbers" Grid.Column="1" Grid.Row="9" VerticalAlignment="Center"><ComboBoxItem Content="wyłączone"/><ComboBoxItem Content="Win"/><ComboBoxItem Content="Ctrl+Win"/><ComboBoxItem Content="Ctrl+Alt"/></ComboBox>
+          <TextBlock Style="{StaticResource L}" Text="{l:T 'Pokaż historię', 'Show history'}" Grid.Row="0"/>
+          <TextBox x:Name="KPopup" Grid.Column="1" Grid.Row="0" VerticalAlignment="Center" AutomationProperties.Name="{l:T 'Pokaż historię', 'Show history'}"/>
+          <TextBlock Style="{StaticResource L}" Text="{l:T 'Pokaż historię (drugi skrót)', 'Show history (second shortcut)'}" Grid.Row="1"/>
+          <TextBox x:Name="KPopup2" Grid.Column="1" Grid.Row="1" VerticalAlignment="Center" AutomationProperties.Name="{l:T 'Pokaż historię (drugi skrót)', 'Show history (second shortcut)'}"/>
+          <TextBlock Style="{StaticResource L}" Text="{l:T 'Szukaj w historii', 'Search the history'}" Grid.Row="2"/>
+          <TextBox x:Name="KFind" Grid.Column="1" Grid.Row="2" VerticalAlignment="Center" AutomationProperties.Name="{l:T 'Szukaj w historii', 'Search the history'}"/>
+          <TextBlock Style="{StaticResource L}" Text="{l:T 'Wklej bieżący schowek bez formatowania', 'Paste the current clipboard without formatting'}" Grid.Row="3"/>
+          <TextBox x:Name="KPlain" Grid.Column="1" Grid.Row="3" VerticalAlignment="Center" AutomationProperties.Name="{l:T 'Wklej bieżący schowek bez formatowania', 'Paste the current clipboard without formatting'}"/>
+          <TextBlock Style="{StaticResource L}" Text="{l:T 'Szukaj tekstu ze schowka w internecie', 'Search the web for the clipboard text'}" Grid.Row="4"/>
+          <TextBox x:Name="KSearch" Grid.Column="1" Grid.Row="4" VerticalAlignment="Center" AutomationProperties.Name="{l:T 'Szukaj tekstu ze schowka w internecie', 'Search the web for the clipboard text'}"/>
+          <TextBlock Style="{StaticResource L}" Text="{l:T 'Otwórz adres strony ze schowka', 'Open the web address in the clipboard'}" Grid.Row="5"/>
+          <TextBox x:Name="KUrl" Grid.Column="1" Grid.Row="5" VerticalAlignment="Center" AutomationProperties.Name="{l:T 'Otwórz adres strony ze schowka', 'Open the web address in the clipboard'}"/>
+          <TextBlock Style="{StaticResource L}" Text="{l:T 'Wklej przedostatni wpis', 'Paste the previous entry'}" Grid.Row="6"/>
+          <TextBox x:Name="KPrevious" Grid.Column="1" Grid.Row="6" VerticalAlignment="Center" AutomationProperties.Name="{l:T 'Wklej przedostatni wpis', 'Paste the previous entry'}"/>
+          <TextBlock Style="{StaticResource L}" Text="{l:T 'Wklej ostatni wpis i usuń go (stos)', 'Paste the latest entry and remove it (stack)'}" Grid.Row="7"/>
+          <TextBox x:Name="KPop" Grid.Column="1" Grid.Row="7" VerticalAlignment="Center" AutomationProperties.Name="{l:T 'Wklej ostatni wpis i usuń go (stos)', 'Paste the latest entry and remove it (stack)'}"/>
+          <TextBlock Style="{StaticResource L}" Text="{l:T 'Wklej całą historię od najstarszego', 'Paste the whole history, oldest first'}" Grid.Row="8"/>
+          <TextBox x:Name="KAll" Grid.Column="1" Grid.Row="8" VerticalAlignment="Center" AutomationProperties.Name="{l:T 'Wklej całą historię od najstarszego', 'Paste the whole history, oldest first'}"/>
+          <TextBlock Style="{StaticResource L}" Text="{l:T 'Wklej wpis o numerze 1–9, 0 (klawiatura numeryczna)', 'Paste entry number 1–9, 0 (numeric keypad)'}" Grid.Row="9"/>
+          <ComboBox x:Name="Numbers" Grid.Column="1" Grid.Row="9" VerticalAlignment="Center"><ComboBoxItem Content="{l:T 'wyłączone', 'off'}"/><ComboBoxItem Content="Win"/><ComboBoxItem Content="Ctrl+Win"/><ComboBoxItem Content="Ctrl+Alt"/></ComboBox>
         </Grid>
 
-        <TextBlock Style="{StaticResource H}" Text="Pamięć"/>
+        <TextBlock Style="{StaticResource H}" Text="{l:T 'Pamięć', 'Memory'}"/>
         <DockPanel Margin="0,0,0,6">
           <TextBox x:Name="Limit" DockPanel.Dock="Right" Width="200"/>
-          <TextBlock Style="{StaticResource L}" Text="Liczba pamiętanych wpisów (10–5000)"/>
+          <TextBlock Style="{StaticResource L}" Text="{l:T 'Liczba pamiętanych wpisów (10–5000)', 'Number of entries to remember (10–5000)'}"/>
         </DockPanel>
-        <CheckBox x:Name="Save" Content="Pamiętaj historię po wyłączeniu komputera"/>
-        <TextBlock Style="{StaticResource N}" Text="Pliki są szyfrowane i czytelne tylko na tym koncie Windows. Po wyłączeniu zapisu historia i wpisy stałe znikną przy zamknięciu programu."/>
-        <CheckBox x:Name="Images" Content="Zapamiętuj obrazy"/>
-        <CheckBox x:Name="Files" Content="Zapamiętuj skopiowane pliki"/>
-        <TextBlock Style="{StaticResource L}" Text="Nie zapamiętuj z tych programów (nazwa procesu, każda w nowym wierszu)" Margin="0,8,0,4"/>
+        <CheckBox x:Name="Save" Content="{l:T 'Pamiętaj historię po wyłączeniu komputera', 'Keep the history after the computer is turned off'}"/>
+        <TextBlock Style="{StaticResource N}" Text="{l:T 'Pliki są szyfrowane i czytelne tylko na tym koncie Windows. Po wyłączeniu zapisu historia i wpisy stałe znikną przy zamknięciu programu.', 'Files are encrypted and readable only from this Windows account. If you turn this off, the history and pinned entries disappear when the program closes.'}"/>
+        <CheckBox x:Name="Images" Content="{l:T 'Zapamiętuj obrazy', 'Remember images'}"/>
+        <CheckBox x:Name="Files" Content="{l:T 'Zapamiętuj skopiowane pliki', 'Remember copied files'}"/>
+        <TextBlock Style="{StaticResource L}" Text="{l:T 'Nie zapamiętuj z tych programów (nazwa procesu, każda w nowym wierszu)', 'Ignore these programs (process name, one per line)'}" Margin="0,8,0,4"/>
         <TextBox x:Name="Excluded" AcceptsReturn="True" Height="92" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"/>
 
-        <TextBlock Style="{StaticResource H}" Text="Zachowanie"/>
-        <CheckBox x:Name="Paste" Content="Po wyborze od razu wklej do aktywnego okna"/>
-        <CheckBox x:Name="Second" Content="Zaczynaj od drugiego wpisu (pierwszy i tak wkleja Ctrl+V)"/>
-        <CheckBox x:Name="PreviewBox" Content="Pokazuj podgląd obok listy"/>
-        <CheckBox x:Name="Autostart" Content="Uruchamiaj razem z Windows"/>
+        <TextBlock Style="{StaticResource H}" Text="{l:T 'Zachowanie', 'Behaviour'}"/>
+        <CheckBox x:Name="Paste" Content="{l:T 'Po wyborze od razu wklej do aktywnego okna', 'Paste into the active window as soon as I choose an entry'}"/>
+        <CheckBox x:Name="Second" Content="{l:T 'Zaczynaj od drugiego wpisu (pierwszy i tak wkleja Ctrl+V)', 'Start on the second entry (Ctrl+V already pastes the first)'}"/>
+        <CheckBox x:Name="PreviewBox" Content="{l:T 'Pokazuj podgląd obok listy', 'Show a preview next to the list'}"/>
+        <CheckBox x:Name="Autostart" Content="{l:T 'Uruchamiaj razem z Windows', 'Start with Windows'}"/>
         <DockPanel Margin="0,8,0,0">
-          <ComboBox x:Name="Position" DockPanel.Dock="Right" Width="200"><ComboBoxItem Content="przy kursorze myszy"/><ComboBoxItem Content="przy kursorze tekstu"/><ComboBoxItem Content="na środku ekranu"/></ComboBox>
-          <TextBlock Style="{StaticResource L}" Text="Miejsce okna historii"/>
+          <ComboBox x:Name="Position" DockPanel.Dock="Right" Width="200"><ComboBoxItem Content="{l:T 'przy kursorze myszy', 'at the mouse pointer'}"/><ComboBoxItem Content="{l:T 'przy kursorze tekstu', 'at the text cursor'}"/><ComboBoxItem Content="{l:T 'na środku ekranu', 'in the centre of the screen'}"/></ComboBox>
+          <TextBlock Style="{StaticResource L}" Text="{l:T 'Miejsce okna historii', 'History window position'}"/>
         </DockPanel>
         <DockPanel Margin="0,8,0,0">
-          <ComboBox x:Name="ThemeBox" DockPanel.Dock="Right" Width="200"><ComboBoxItem Content="jak w Windows"/><ComboBoxItem Content="jasny"/><ComboBoxItem Content="ciemny"/></ComboBox>
-          <TextBlock Style="{StaticResource L}" Text="Wygląd"/>
+          <ComboBox x:Name="ThemeBox" DockPanel.Dock="Right" Width="200"><ComboBoxItem Content="{l:T 'jak w Windows', 'same as Windows'}"/><ComboBoxItem Content="{l:T 'jasny', 'light'}"/><ComboBoxItem Content="{l:T 'ciemny', 'dark'}"/></ComboBox>
+          <TextBlock Style="{StaticResource L}" Text="{l:T 'Wygląd', 'Appearance'}"/>
         </DockPanel>
-        <TextBlock Style="{StaticResource L}" Text="Adres wyszukiwarki ({0} to szukany tekst)" Margin="0,12,0,4"/>
+        <DockPanel Margin="0,8,0,0">
+          <ComboBox x:Name="LanguageBox" DockPanel.Dock="Right" Width="200" AutomationProperties.Name="Język / Language"><ComboBoxItem Content="{l:T 'jak w Windows', 'same as Windows'}"/><ComboBoxItem Content="polski"/><ComboBoxItem Content="English"/></ComboBox>
+          <TextBlock Style="{StaticResource L}" Text="Język / Language"/>
+        </DockPanel>
+        <TextBlock Style="{StaticResource L}" Text="{l:T 'Adres wyszukiwarki ({0} to szukany tekst)', 'Search engine address ({0} is the text to search for)'}" Margin="0,12,0,4"/>
         <TextBox x:Name="SearchUrl" Margin="0,0,0,16"/>
       </StackPanel>
     </ScrollViewer>
     <Grid Grid.Row="1" Margin="24,12,24,18">
       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
       <TextBlock x:Name="Error" Foreground="#D9534F" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0"/>
-      <Button Grid.Column="1" Content="Zapisz" IsDefault="True" MinWidth="96" Margin="0,0,8,0" Click="Save_Click"/>
-      <Button Grid.Column="2" Content="Anuluj" IsCancel="True" MinWidth="96" Click="Cancel_Click"/>
+      <Button Grid.Column="1" Content="{l:T 'Zapisz', 'Save'}" IsDefault="True" MinWidth="96" Margin="0,0,8,0" Click="Save_Click"/>
+      <Button Grid.Column="2" Content="{l:T 'Anuluj', 'Cancel'}" IsCancel="True" MinWidth="96" Click="Cancel_Click"/>
     </Grid>
   </Grid>
 </Window>

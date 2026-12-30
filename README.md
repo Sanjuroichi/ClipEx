@@ -4,7 +4,7 @@
 
 **Darmowy menedżer schowka dla Windows.**
 
-Program w stylu ClipX. Działa w tle, pamięta teksty, obrazy i pliki, a sterujesz nim z klawiatury.
+Program w stylu ClipX. Działa w tle, pamięta teksty, obrazy i pliki, a sterujesz nim z klawiatury. Jest po polsku i po angielsku.
 
 ![Okno historii ClipEx](docs/okno-historii.png)
 

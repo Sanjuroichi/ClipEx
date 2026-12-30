@@ -24,7 +24,7 @@ public partial class SettingsWindow : Window
         Save.IsChecked = s.SaveHistory; Images.IsChecked = s.CaptureImages; Files.IsChecked = s.CaptureFiles;
         Excluded.Text = string.Join(Environment.NewLine, s.ExcludedApps);
         Paste.IsChecked = s.AutoPaste; PreviewBox.IsChecked = s.ShowPreview;
-        Position.SelectedIndex = (int)s.Position; ThemeBox.SelectedIndex = (int)s.Theme;
+        Position.SelectedIndex = (int)s.Position; ThemeBox.SelectedIndex = (int)s.Theme; LanguageBox.SelectedIndex = (int)s.Language;
         SearchUrl.Text = s.SearchUrl;
         using var run = Registry.CurrentUser.OpenSubKey(RunKey);
         Autostart.IsChecked = run?.GetValue("ClipEx") != null;
@@ -44,7 +44,7 @@ public partial class SettingsWindow : Window
         if (key is Key.Back or Key.Delete && m == ModifierKeys.None) { box.Text = ""; return; }
         if (key is Key.LeftCtrl or Key.RightCtrl or Key.LeftAlt or Key.RightAlt or Key.LeftShift or Key.RightShift or Key.LWin or Key.RWin) return;
         bool ctrl = m.HasFlag(ModifierKeys.Control), alt = m.HasFlag(ModifierKeys.Alt), win = Keyboard.IsKeyDown(Key.LWin) || Keyboard.IsKeyDown(Key.RWin);
-        if (!ctrl && !alt && !win && key != Key.Oem3 && key is < Key.F1 or > Key.F24) { Error.Text = "Skrót musi zawierać Ctrl, Alt lub Win."; return; }
+        if (!ctrl && !alt && !win && key != Key.Oem3 && key is < Key.F1 or > Key.F24) { Error.Text = Lang.T("Skrót musi zawierać Ctrl, Alt lub Win.", "A shortcut must include Ctrl, Alt or Win."); return; }
         Error.Text = "";
         box.Text = Hotkeys.Format(ctrl, alt, m.HasFlag(ModifierKeys.Shift), win, key);
     }
@@ -53,13 +53,13 @@ public partial class SettingsWindow : Window
 
     void Save_Click(object sender, RoutedEventArgs e)
     {
-        if (!int.TryParse(Limit.Text, out int limit) || limit is < 10 or > 5000) { Error.Text = "Liczba wpisów musi być od 10 do 5000."; Limit.Focus(); return; }
+        if (!int.TryParse(Limit.Text, out int limit) || limit is < 10 or > 5000) { Error.Text = Lang.T("Liczba wpisów musi być od 10 do 5000.", "The number of entries must be between 10 and 5000."); Limit.Focus(); return; }
         var keys = KeyBoxes.Select(k => k.Text).Where(k => k.Length > 0).ToList();
-        if (keys.Distinct().Count() < keys.Count) { Error.Text = "Dwa pola mają ten sam skrót."; return; }
+        if (keys.Distinct().Count() < keys.Count) { Error.Text = Lang.T("Dwa pola mają ten sam skrót.", "Two fields have the same shortcut."); return; }
         var url = SearchUrl.Text.Trim();
-        if (!url.StartsWith("https://") && !url.StartsWith("http://") || !url.Contains("{0}")) { Error.Text = "Adres wyszukiwarki musi zaczynać się od https:// i zawierać {0}."; return; }
+        if (!url.StartsWith("https://") && !url.StartsWith("http://") || !url.Contains("{0}")) { Error.Text = Lang.T("Adres wyszukiwarki musi zaczynać się od https:// i zawierać {0}.", "The search engine address must start with https:// and contain {0}."); return; }
         int over = _app.Store.Items.Count(i => !i.Pinned) - limit;
-        if (over > 0 && MessageBox.Show(this, $"Nowy limit usunie najstarsze wpisy: {over}. Kontynuować?", "ClipEx", MessageBoxButton.OKCancel, MessageBoxImage.Warning) != MessageBoxResult.OK) return;
+        if (over > 0 && MessageBox.Show(this, Lang.T($"Nowy limit usunie najstarsze wpisy: {over}. Kontynuować?", $"The new limit will remove the oldest entries: {over}. Continue?"), "ClipEx", MessageBoxButton.OKCancel, MessageBoxImage.Warning) != MessageBoxResult.OK) return;
 
         var s = _app.Settings.Clone();
         s.HotkeyPopup2 = KPopup2.Text; s.HotkeyFind = KFind.Text; s.HotkeyPrevious = KPrevious.Text; s.HotkeyPop = KPop.Text; s.HotkeyAll = KAll.Text;
@@ -70,7 +70,7 @@ public partial class SettingsWindow : Window
         s.ExcludedApps = [.. Excluded.Text.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
             .Select(x => x.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? x[..^4] : x)];
         s.AutoPaste = Paste.IsChecked == true; s.ShowPreview = PreviewBox.IsChecked == true;
-        s.Position = (PopupPosition)Position.SelectedIndex; s.Theme = (AppTheme)ThemeBox.SelectedIndex;
+        s.Position = (PopupPosition)Position.SelectedIndex; s.Theme = (AppTheme)ThemeBox.SelectedIndex; s.Language = (AppLanguage)LanguageBox.SelectedIndex;
         s.SearchUrl = url;
 
         using (var run = Registry.CurrentUser.CreateSubKey(RunKey))
@@ -79,7 +79,7 @@ public partial class SettingsWindow : Window
             else run.DeleteValue("ClipEx", false);
         }
         var failed = _app.ApplySettings(s);
-        if (failed.Count > 0) { Error.Text = "Zajęte przez inny program: " + string.Join(", ", failed); _app.Hotkeys.Clear(); return; }
+        if (failed.Count > 0) { Error.Text = Lang.T("Zajęte przez inny program: ", "Used by another program: ") + string.Join(", ", failed); _app.Hotkeys.Clear(); return; }
         Close();
     }
 }

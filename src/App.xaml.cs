@@ -48,6 +48,7 @@ public partial class App : Application
         SessionEnding += (_, _) => Store.SaveNow();
 
         Settings = Settings.Load(SettingsFile);
+        Lang.Apply(Settings.Language);
         Store = new HistoryStore(_dir, Settings.HistoryLimit, Settings.SaveHistory);
         Clip = new ClipboardService(Store, () => Settings);
         Theme.Apply(Settings.Theme);
@@ -65,8 +66,8 @@ public partial class App : Application
         ThreadPool.RegisterWaitForSingleObject(_quit, (_, _) => Dispatcher.BeginInvoke(() => Shutdown()), null, -1, true);
 
         var failed = RegisterHotkeys();
-        if (failed.Count > 0) Notify("Zajęte skróty: " + string.Join(", ", failed) + ". Zmień je w ustawieniach.");
-        else if (!File.Exists(SettingsFile)) Notify($"Działam w tle. Historia schowka: {Settings.HotkeyPopup}");
+        if (failed.Count > 0) Notify(Lang.T("Zajęte skróty: ", "Shortcuts already in use: ") + string.Join(", ", failed) + Lang.T(". Zmień je w ustawieniach.", ". Change them in the settings."));
+        else if (!File.Exists(SettingsFile)) Notify(Lang.T($"Działam w tle. Historia schowka: {Settings.HotkeyPopup}", $"Running in the background. Clipboard history: {Settings.HotkeyPopup}"));
         if (!File.Exists(SettingsFile)) Settings.Save(SettingsFile);
     }
 
@@ -77,7 +78,7 @@ public partial class App : Application
         try { Directory.Move(old, _dir); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            MessageBox.Show("Nie udało się przenieść historii z Klipo. Zamknij Klipo i uruchom ClipEx ponownie.\n\n" + e.Message, "ClipEx");
+            MessageBox.Show(Lang.T("Nie udało się przenieść historii z Klipo. Zamknij Klipo i uruchom ClipEx ponownie.\n\n", "Could not move the history from Klipo. Close Klipo and start ClipEx again.\n\n") + e.Message, "ClipEx");
             Environment.Exit(1); // bez tego powstałby pusty folder i historia nie przeniosłaby się już nigdy
         }
     }
@@ -118,7 +119,7 @@ public partial class App : Application
         {
             var t = await ClipboardService.CurrentTextAsync();
             if (t != null && new ClipItem { Excerpt = t, Length = t.Length }.Url is { } u) Shell(u);
-            else Notify("W schowku nie ma adresu strony.");
+            else Notify(Lang.T("W schowku nie ma adresu strony.", "There is no web address in the clipboard."));
         });
         return failed;
     }
@@ -145,31 +146,37 @@ public partial class App : Application
     void CreateTray()
     {
         var menu = new WinForms.ContextMenuStrip();
-        menu.Items.Add("Pokaż historię", null, (_, _) => _popup.Open(false));
-        menu.Items.Add("Nowy wpis stały…", null, (_, _) => EditItem(null));
-        _pauseItem = new WinForms.ToolStripMenuItem("Wstrzymaj zapamiętywanie", null, (_, _) => TogglePause());
+        menu.Items.Add(Lang.T("Pokaż historię", "Show history"), null, (_, _) => _popup.Open(false));
+        menu.Items.Add(Lang.T("Nowy wpis stały…", "New pinned entry…"), null, (_, _) => EditItem(null));
+        _pauseItem = new WinForms.ToolStripMenuItem(Lang.T("Wstrzymaj zapamiętywanie", "Pause recording"), null, (_, _) => TogglePause());
         menu.Items.Add(_pauseItem);
         menu.Items.Add(new WinForms.ToolStripSeparator());
-        menu.Items.Add("Eksportuj historię…", null, (_, _) => Export());
-        menu.Items.Add("Importuj historię…", null, (_, _) => Import());
-        menu.Items.Add("Wyczyść historię…", null, (_, _) => ClearHistory());
+        menu.Items.Add(Lang.T("Eksportuj historię…", "Export history…"), null, (_, _) => Export());
+        menu.Items.Add(Lang.T("Importuj historię…", "Import history…"), null, (_, _) => Import());
+        menu.Items.Add(Lang.T("Wyczyść historię…", "Clear history…"), null, (_, _) => ClearHistory());
         menu.Items.Add(new WinForms.ToolStripSeparator());
-        menu.Items.Add("Ustawienia…", null, (_, _) => OpenSettings());
-        menu.Items.Add("Zakończ", null, (_, _) => Shutdown());
+        menu.Items.Add(Lang.T("Ustawienia…", "Settings…"), null, (_, _) => OpenSettings());
+        menu.Items.Add(Lang.T("Zakończ", "Exit"), null, (_, _) => Shutdown());
         using var ico = GetResourceStream(new Uri("pack://application:,,,/clipex.ico")).Stream;
         _tray = new WinForms.NotifyIcon
         {
             Icon = new System.Drawing.Icon(ico, WinForms.SystemInformation.SmallIconSize),
             Text = "ClipEx – Clipboard Extended", ContextMenuStrip = menu, Visible = true
         };
+        ShowPause();
         _tray.MouseClick += (_, a) => { if (a.Button == WinForms.MouseButtons.Left) _popup.Open(false); };
     }
 
     void TogglePause()
     {
         Clip.Paused = !Clip.Paused;
+        ShowPause();
+    }
+
+    void ShowPause()
+    {
         _pauseItem.Checked = Clip.Paused;
-        _tray.Text = Clip.Paused ? "ClipEx – wstrzymane" : "ClipEx – Clipboard Extended";
+        _tray.Text = Clip.Paused ? Lang.T("ClipEx – wstrzymane", "ClipEx – paused") : "ClipEx – Clipboard Extended";
     }
 
     public void Notify(string text) => _tray.ShowBalloonTip(4000, "ClipEx", text, WinForms.ToolTipIcon.None);
@@ -192,6 +199,15 @@ public partial class App : Application
         Store.Trim();
         Store.SetPersist(s.SaveHistory);
         Theme.Apply(s.Theme);
+        if (Lang.Apply(s.Language))
+        {
+            // Teksty okna i menu powstają przy tworzeniu, więc po zmianie języka budujemy je od nowa.
+            _popup.Discard();
+            _popup = new PopupWindow();
+            new WindowInteropHelper(_popup).EnsureHandle();
+            _tray.Dispose();
+            CreateTray();
+        }
         return RegisterHotkeys();
     }
 
@@ -204,24 +220,24 @@ public partial class App : Application
 
     public void ClearHistory()
     {
-        if (MessageBox.Show("Usunąć całą historię? Wpisy stałe zostaną. Tej operacji nie można cofnąć.", "ClipEx",
+        if (MessageBox.Show(Lang.T("Usunąć całą historię? Wpisy stałe zostaną. Tej operacji nie można cofnąć.", "Delete the whole history? Pinned entries will stay. This cannot be undone."), "ClipEx",
             MessageBoxButton.OKCancel, MessageBoxImage.Warning, MessageBoxResult.Cancel) == MessageBoxResult.OK) Store.Clear();
     }
 
     void Export()
     {
-        var d = new Microsoft.Win32.SaveFileDialog { Filter = "Historia ClipEx|*.clipex", FileName = $"schowek {DateTime.Now:yyyy-MM-dd}.clipex", Title = "Eksport (plik nie będzie zaszyfrowany)" };
+        var d = new Microsoft.Win32.SaveFileDialog { Filter = Lang.T("Historia ClipEx|*.clipex", "ClipEx history|*.clipex"), FileName = Lang.T($"schowek {DateTime.Now:yyyy-MM-dd}.clipex", $"clipboard {DateTime.Now:yyyy-MM-dd}.clipex"), Title = Lang.T("Eksport (plik nie będzie zaszyfrowany)", "Export (the file will not be encrypted)") };
         if (d.ShowDialog() != true) return;
-        try { Store.Export(d.FileName); Notify("Zapisano. Plik nie jest zaszyfrowany – przechowuj go ostrożnie."); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Notify("Nie udało się zapisać pliku: " + e.Message); }
+        try { Store.Export(d.FileName); Notify(Lang.T("Zapisano. Plik nie jest zaszyfrowany – przechowuj go ostrożnie.", "Saved. The file is not encrypted, so store it carefully.")); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Notify(Lang.T("Nie udało się zapisać pliku: ", "Could not save the file: ") + e.Message); }
     }
 
     void Import()
     {
-        var d = new Microsoft.Win32.OpenFileDialog { Filter = "Historia ClipEx|*.clipex;*.klipo" };
+        var d = new Microsoft.Win32.OpenFileDialog { Filter = Lang.T("Historia ClipEx|*.clipex;*.klipo", "ClipEx history|*.clipex;*.klipo") };
         if (d.ShowDialog() != true) return;
-        try { Notify($"Wczytano wpisy: {Store.Import(d.FileName)}"); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or InvalidDataException) { Notify("To nie jest poprawny plik historii ClipEx."); }
+        try { Notify(Lang.T("Wczytano wpisy: ", "Entries imported: ") + Store.Import(d.FileName)); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or InvalidDataException) { Notify(Lang.T("To nie jest poprawny plik historii ClipEx.", "This is not a valid ClipEx history file.")); }
     }
 
     public void SearchWeb(string text)

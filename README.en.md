@@ -6,9 +6,9 @@
 
 Inspired by ClipX. It runs in the background, remembers text, images and files, and is controlled from the keyboard.
 
-![ClipEx history window](docs/okno-historii.png)
+![ClipEx history window](docs/history-window.en.png)
 
-> The program and its installer are currently available **in Polish only**. The [English manual](docs/manual.en.md) explains the shortcuts and settings.
+The program and its installer are in English and Polish. They follow the Windows language, and you can change it in the settings.
 
 **Quick start:** download the installer from the [latest release](../../releases/latest), run it and press `Ctrl+Shift+V`.
 If you use ClipX, close it first, because both programs use the same shortcuts.

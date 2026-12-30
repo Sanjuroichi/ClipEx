@@ -1,12 +1,10 @@
 # ClipEx – manual
 
-[Polski](instrukcja.md) | **English**
-
-ClipEx (Clipboard Extended) remembers everything you copy and lets you paste it again. It runs in the background, with an icon next to the clock. The program's interface is in Polish.
+ClipEx (Clipboard Extended) remembers everything you copy and lets you paste it again. It runs in the background, with an icon next to the clock. The program is in English when Windows is not in Polish. You can change the language in the settings.
 
 ## Installation
 
-Run the installer, tick the box to accept the licence and click “Zainstaluj” (Install). ClipEx is made for 64-bit Windows 10 and 11; so far it has been tested on Windows 10 only. It needs neither administrator rights nor a separate .NET installation.
+Run the installer, tick the box to accept the licence and click “Install”. ClipEx is made for 64-bit Windows 10 and 11; so far it has been tested on Windows 10 only. It needs neither administrator rights nor a separate .NET installation.
 
 - **SmartScreen warning:** the installer is not digitally signed, so Windows may warn you. To continue, choose “More info” → “Run anyway”.
 - **ClipX:** close it and turn off its autostart. Both programs use the same shortcuts.
@@ -73,7 +71,7 @@ The left button shows the history. The right button opens a menu: pause recordin
 
 ## For administrators
 
-Silent installation: `ClipEx-1.3.0-instalator.exe /S`. Additional options: `/AUTOSTART`, `/PULPIT` (desktop shortcut) and `"/D=C:\folder"`. Using `/S` means you accept the licence.
+Silent installation: `ClipEx-1.4.0-instalator.exe /S`. Additional options: `/AUTOSTART`, `/DESKTOP`, `/LANG=en` or `/LANG=pl`, and `"/D=C:\folder"`. Using `/S` means you accept the licence.
 
 ## About
 
