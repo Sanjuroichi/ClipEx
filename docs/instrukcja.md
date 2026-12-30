@@ -1,5 +1,7 @@
 # ClipEx – instrukcja
 
+**Polski** | [English](manual.en.md)
+
 ClipEx (Clipboard Extended) pamięta wszystko, co kopiujesz, i pozwala to wkleić ponownie. Działa w tle, a jego ikona jest przy zegarze.
 
 ## Instalacja

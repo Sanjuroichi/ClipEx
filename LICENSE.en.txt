@@ -1,0 +1,31 @@
+CLIPEX (CLIPBOARD EXTENDED) – LICENCE (FREEWARE, FREE TO USE)
+
+This is a translation. If it differs from the Polish text in
+LICENCJA.txt, the Polish text applies.
+
+Copyright (c) 2026 the author of ClipEx
+
+1. You may use the program free of charge, with no limit on time or number
+   of computers, privately and in companies, public offices, schools
+   and organisations.
+
+2. You may copy the installer and pass it on to others unmodified,
+   together with this licence.
+
+3. You may not sell the program or charge for making it available.
+   You may not distribute modified versions under the name ClipEx.
+
+4. Privacy: the program stores copied content only on the user's computer
+   and does not send anything. A web page opens only when the user
+   uses the search or open-address shortcut. The searched text then goes
+   to the chosen search engine.
+
+5. The program is provided as is, without warranty. To the extent permitted
+   by law, the author is not liable for damage resulting from the use
+   of the program, including loss of data.
+
+6. The program includes the .NET runtime by Microsoft and other authors,
+   provided under separate licences (including MIT). Their texts are
+   in the files NET-LICENSE.txt and NET-THIRD-PARTY-NOTICES.txt.
+
+Installing or using the program means that you accept these terms.

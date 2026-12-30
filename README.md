@@ -1,5 +1,7 @@
 # ClipEx – Clipboard Extended
 
+**Polski** | [English](README.en.md)
+
 **Darmowy menedżer schowka dla Windows.**
 
 Program w stylu ClipX. Działa w tle, pamięta teksty, obrazy i pliki, a sterujesz nim z klawiatury.

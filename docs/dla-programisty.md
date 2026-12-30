@@ -28,7 +28,7 @@ Nie włączaj `PublishSingleFile`: taka wersja zawieszała się przy starcie, pr
 ## Nowa wersja
 
 1. Zmień numer w `src/ClipEx.csproj` i w `instalator/Instalator.cs` (dwa miejsca). Skrypt przerwie pracę, gdy się różnią.
-2. Popraw nazwę pliku instalatora w `docs/instrukcja.md`.
+2. Popraw nazwę pliku instalatora w `docs/instrukcja.md` i `docs/manual.en.md`.
 3. Opisz zmiany w `CHANGELOG.md` i uruchom skrypt.
 
 ## Parametry programu
