@@ -1,0 +1,17 @@
+<Window x:Class="ClipEx.EditorWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Wpis" Width="560" Height="420" MinWidth="380" MinHeight="260" WindowStartupLocation="CenterScreen" Icon="clipex.ico">
+  <Grid Margin="20">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Label Target="{Binding ElementName=NameBox}" Content="_Nazwa (opcjonalna, widoczna na liście)" Padding="0,0,0,4"/>
+    <TextBox x:Name="NameBox" Grid.Row="1"/>
+    <Label x:Name="BodyLabel" Grid.Row="2" Target="{Binding ElementName=Body}" Content="_Treść" Padding="0,12,0,4"/>
+    <TextBox x:Name="Body" Grid.Row="3" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
+             FontFamily="Cascadia Mono, Consolas"/>
+    <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+      <TextBlock x:Name="Note" VerticalAlignment="Center" Margin="0,0,14,0" Opacity="0.75"/>
+      <Button Content="Zapisz" ToolTip="Ctrl+S" MinWidth="90" Margin="0,0,8,0" Click="Save_Click"/>
+      <Button Content="Anuluj" IsCancel="True" MinWidth="90" Click="Cancel_Click"/>
+    </StackPanel>
+  </Grid>
+</Window>

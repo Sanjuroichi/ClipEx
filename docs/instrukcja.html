@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>ClipEx – instrukcja</title><style>:root{color-scheme:light dark}body{font:16px/1.6 "Segoe UI",sans-serif;max-width:760px;margin:40px auto;padding:0 20px}h1,h2{line-height:1.25}h2{margin-top:2em}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid #8885}code{font:.92em "Cascadia Mono",Consolas,monospace;background:#8882;padding:1px 5px;border-radius:4px}</style></head><body>
+<h1>ClipEx – instrukcja</h1>
+<p>ClipEx (Clipboard Extended) pamięta wszystko, co kopiujesz, i pozwala to wkleić ponownie. Działa w tle, a jego ikona jest przy zegarze.</p>
+<h2>Instalacja</h2>
+<p>Uruchom instalator, zaakceptuj licencję i kliknij „Zainstaluj”. Program działa na 64-bitowym Windows 10 i 11. Nie potrzebuje uprawnień administratora ani osobno instalowanego .NET.</p>
+<ul>
+<li><strong>Ostrzeżenie SmartScreen:</strong> instalator nie ma podpisu cyfrowego, więc Windows może ostrzec. Dalej prowadzi „Więcej informacji” → „Uruchom mimo to”.</li>
+<li><strong>ClipX:</strong> zamknij go i wyłącz jego autostart. Oba programy używają tych samych skr&#243;t&#243;w.</li>
+<li><strong>Aktualizacja:</strong> uruchom nowszy instalator. Historia i ustawienia zostają.</li>
+<li><strong>Przejście z Klipo:</strong> to poprzednia nazwa programu. Instalator sam ją usunie, a ClipEx przejmie historię, ustawienia i autostart.</li>
+<li><strong>Usuwanie:</strong> Ustawienia Windows → Aplikacje → ClipEx. Historia zostaje na dysku, chyba że zaznaczysz jej usunięcie.</li>
+</ul>
+<h2>Skr&#243;ty globalne</h2>
+<p>Działają w każdym programie. Zmienisz je w ustawieniach.</p>
+<table>
+<tr><th>Skr&#243;t</th><th>Działanie</th></tr>
+<tr><td><code>Ctrl+Shift+V</code> albo klawisz pod Esc (odwr&#243;cony apostrof)</td><td>pokaż historię</td></tr>
+<tr><td><code>Ctrl+Shift+F3</code></td><td>szukaj w historii</td></tr>
+<tr><td><code>Ctrl+Shift+Insert</code></td><td>wklej bieżący schowek bez formatowania</td></tr>
+<tr><td><code>Ctrl+Shift+G</code></td><td>szukaj tekstu ze schowka w internecie</td></tr>
+<tr><td><code>Ctrl+Shift+N</code></td><td>otw&#243;rz adres strony ze schowka</td></tr>
+<tr><td>do ustawienia</td><td>wklej przedostatni wpis; wklej i usuń (stos); wklej całą historię; wklej wpis o numerze</td></tr>
+</table>
+<ul>
+<li>Klawisza pod Esc nie wpiszesz w innych programach, dop&#243;ki jest skr&#243;tem ClipEx.</li>
+<li><code>Ctrl+Shift+N</code> przestaje tworzyć folder w Eksploratorze i otwierać okno incognito w Chrome.</li>
+</ul>
+<h2>W oknie historii</h2>
+<table>
+<tr><th>Klawisz</th><th>Działanie</th></tr>
+<tr><td><code>1</code>–<code>9</code>, <code>0</code></td><td>wklej wpis o tym numerze</td></tr>
+<tr><td>litery</td><td>szukaj; wielkość liter i polskie znaki nie mają znaczenia</td></tr>
+<tr><td><code>Ctrl+F</code> lub <code>/</code></td><td>szukaj frazy zaczynającej się cyfrą</td></tr>
+<tr><td><code>Alt+1</code>–<code>9</code>, <code>0</code></td><td>wklej numer w trakcie szukania</td></tr>
+<tr><td><code>Enter</code></td><td>wklej</td></tr>
+<tr><td><code>Shift+Enter</code></td><td>wklej bez formatowania</td></tr>
+<tr><td><code>Ctrl+Enter</code></td><td>tylko skopiuj</td></tr>
+<tr><td><code>Shift+↑↓</code></td><td>zaznacz kilka wpis&#243;w i wklej je razem</td></tr>
+<tr><td><code>Tab</code></td><td>następna zakładka: wszystko, tekst, obrazy, pliki, stałe</td></tr>
+<tr><td><code>Ctrl+P</code></td><td>przypnij wpis jako stały albo odepnij</td></tr>
+<tr><td><code>Ctrl+N</code></td><td>nowy wpis stały</td></tr>
+<tr><td><code>F2</code></td><td>edytuj treść i nazwę</td></tr>
+<tr><td><code>Delete</code>, <code>Ctrl+Z</code></td><td>usuń, przywr&#243;ć</td></tr>
+<tr><td><code>Ctrl+O</code></td><td>otw&#243;rz stronę lub folder pliku</td></tr>
+<tr><td><code>F3</code></td><td>pokaż lub ukryj podgląd</td></tr>
+<tr><td><code>F1</code></td><td>lista skr&#243;t&#243;w</td></tr>
+</table>
+<p>Pinezka po prawej stronie wpisu działa po kliknięciu myszą. Pionowa oznacza „przypnij”, pozioma – że wpis jest już stały, a kliknięcie go odepnie.</p>
+<p>Okno zaczyna od drugiego wpisu, bo pierwszy i tak wkleja zwykłe <code>Ctrl+V</code>. Zmienisz to w ustawieniach.</p>
+<h2>Menu ikony przy zegarze</h2>
+<p>Lewy przycisk pokazuje historię. Prawy otwiera menu: wstrzymanie zapamiętywania, eksport, import, czyszczenie historii i ustawienia.</p>
+<h2>Prywatność</h2>
+<ul>
+<li>Dane leżą w <code>%APPDATA%\ClipEx</code>, zaszyfrowane kluczem Twojego konta Windows. Program niczego nie wysyła.</li>
+<li>Treści oznaczone przez menedżery haseł jako poufne są pomijane. Listę pomijanych program&#243;w zmienisz w ustawieniach.</li>
+<li>Plik z eksportu <strong>nie jest szyfrowany</strong>.</li>
+</ul>
+<h2>Ograniczenia</h2>
+<ul>
+<li>Windows nie pozwala wklejać do program&#243;w uruchomionych jako administrator. Wpis trafia wtedy do schowka i trzeba nacisnąć <code>Ctrl+V</code>.</li>
+<li>Nie każdy program podaje pozycję kursora tekstu. Wtedy okno otwiera się przy myszy.</li>
+</ul>
+<h2>Dla administratora</h2>
+<p>Instalacja cicha: <code>ClipEx-1.3.0-instalator.exe /S</code>. Dodatkowe opcje to <code>/AUTOSTART</code>, <code>/PULPIT</code> i <code>&quot;/D=C:\folder&quot;</code>. Użycie <code>/S</code> oznacza zgodę na licencję.</p>
+<h2>O programie</h2>
+<p>ClipEx został wygenerowany przez Claude (Anthropic) według pomysłu i wskaz&#243;wek autora projektu.</p>
+</body></html>
