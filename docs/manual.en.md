@@ -71,7 +71,7 @@ The left button shows the history. The right button opens a menu: pause recordin
 
 ## For administrators
 
-Silent installation: `ClipEx-1.4.0-instalator.exe /S`. Additional options: `/AUTOSTART`, `/DESKTOP`, `/LANG=en` or `/LANG=pl`, and `"/D=C:\folder"`. Using `/S` means you accept the licence.
+Silent installation: `ClipEx-1.4.1-instalator.exe /S`. Additional options: `/AUTOSTART`, `/DESKTOP`, `/LANG=en` or `/LANG=pl`, and `"/D=C:\folder"`. Using `/S` means you accept the licence.
 
 ## About
 

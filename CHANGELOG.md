@@ -2,6 +2,14 @@
 
 Najnowsza wersja jest na górze. Numeracja: główna.funkcje.poprawki.
 
+## 1.4.1 – 2026-12-30
+
+### Zmienione
+- Nowe okno instalatora i odinstalowania w kolorach programu, jasne albo ciemne jak w Windows, z paskiem postępu.
+
+### Poprawione
+- Okno instalatora ucinało tekst i przyciski z prawej strony. Teraz układ dopasowuje się do rozmiaru okna, a przyciski są zawsze widoczne.
+
 ## 1.4.0 – 2026-12-30
 
 ### Dodane

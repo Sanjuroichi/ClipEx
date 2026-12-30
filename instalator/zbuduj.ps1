@@ -4,8 +4,8 @@ $root = Split-Path $PSScriptRoot
 $work = Join-Path ([IO.Path]::GetTempPath()) ("clipex-" + [guid]::NewGuid().ToString('N'))
 $version = ([xml](Get-Content "$root\src\ClipEx.csproj" -Raw)).Project.PropertyGroup.Version | Where-Object { $_ }
 $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-$refs = 'System.dll','System.Core.dll','System.Drawing.dll','System.Windows.Forms.dll','System.IO.Compression.dll','System.IO.Compression.FileSystem.dll','Microsoft.CSharp.dll' | ForEach-Object { "/r:$_" }
-$common = @('/nologo','/target:winexe','/platform:x64','/optimize+','/codepage:65001',"/win32icon:$root\src\clipex.ico","/win32manifest:$PSScriptRoot\instalator.manifest") + $refs
+$refs = 'System.dll','System.Core.dll','System.Xaml.dll','WPF\WindowsBase.dll','WPF\PresentationCore.dll','WPF\PresentationFramework.dll','System.Windows.Forms.dll','System.IO.Compression.dll','System.IO.Compression.FileSystem.dll','Microsoft.CSharp.dll' | ForEach-Object { "/r:$(Split-Path $csc)\$_" }
+$common = @('/nologo','/target:winexe','/platform:x64','/optimize+','/codepage:65001',"/win32icon:$root\src\clipex.ico","/win32manifest:$PSScriptRoot\instalator.manifest","/resource:$PSScriptRoot\Okno.xaml,Okno.xaml","/resource:$root\src\clipex.ico,clipex.ico") + $refs
 if (-not (Select-String -Path "$PSScriptRoot\Instalator.cs" -SimpleMatch "Version = `"$version`"" -Quiet)) { throw "Wersja w Instalator.cs różni się od $version." }
 
 # Prosta zamiana instrukcji na HTML: nagłówki, tabele, listy, akapity, pogrubienie i kod.
@@ -44,13 +44,13 @@ try {
     $pack = Get-ChildItem "$packs\microsoft.netcore.app.runtime.win-x64" -Directory | Sort-Object { [version]$_.Name } | Select-Object -Last 1
     Copy-Item "$($pack.FullName)\LICENSE.TXT" "$work\app\NET-LICENSE.txt"
     Copy-Item "$($pack.FullName)\THIRD-PARTY-NOTICES.TXT" "$work\app\NET-THIRD-PARTY-NOTICES.txt"
-    & $csc $common "/out:$work\app\Odinstaluj.exe" "$PSScriptRoot\Instalator.cs"
+    & $csc $common "/out:$work\app\Odinstaluj.exe" "$PSScriptRoot\Instalator.cs" "$PSScriptRoot\Okno.cs"
     if ($LASTEXITCODE) { throw 'Kompilacja deinstalatora nie powiodła się.' }
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [IO.Compression.ZipFile]::CreateFromDirectory("$work\app", "$work\paczka.zip")
     New-Item -ItemType Directory -Force "$root\wydanie" | Out-Null
     $out = "$root\wydanie\ClipEx-$version-instalator.exe"
-    & $csc $common "/resource:$work\paczka.zip,paczka.zip" "/resource:$root\LICENCJA.txt,LICENCJA.txt" "/resource:$root\LICENSE.en.txt,LICENSE.en.txt" "/out:$out" "$PSScriptRoot\Instalator.cs"
+    & $csc $common "/resource:$work\paczka.zip,paczka.zip" "/resource:$root\LICENCJA.txt,LICENCJA.txt" "/resource:$root\LICENSE.en.txt,LICENSE.en.txt" "/out:$out" "$PSScriptRoot\Instalator.cs" "$PSScriptRoot\Okno.cs"
     if ($LASTEXITCODE) { throw 'Kompilacja instalatora nie powiodła się.' }
     "{0}  {1:N1} MB  SHA256 {2}" -f $out, ((Get-Item $out).Length / 1MB), (Get-FileHash $out).Hash
 }

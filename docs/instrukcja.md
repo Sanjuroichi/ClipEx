@@ -70,7 +70,7 @@ Lewy przycisk pokazuje historię. Prawy otwiera menu: wstrzymanie zapamiętywani
 
 ## Dla administratora
 
-Instalacja cicha: `ClipEx-1.4.0-instalator.exe /S`. Dodatkowe opcje to `/AUTOSTART`, `/PULPIT`, `/LANG=pl` lub `/LANG=en` i `"/D=C:\folder"`. Użycie `/S` oznacza zgodę na licencję.
+Instalacja cicha: `ClipEx-1.4.1-instalator.exe /S`. Dodatkowe opcje to `/AUTOSTART`, `/PULPIT`, `/LANG=pl` lub `/LANG=en` i `"/D=C:\folder"`. Użycie `/S` oznacza zgodę na licencję.
 
 ## O programie
 
