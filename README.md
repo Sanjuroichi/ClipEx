@@ -2,31 +2,15 @@
 
 **Polski** | [English](README.en.md)
 
-**Darmowy menedżer schowka dla Windows.**
+Darmowy menedżer schowka dla Windows w stylu ClipX. Pamięta teksty, obrazy i pliki, a sterujesz nim z klawiatury. Po polsku i po angielsku, z [11 skórkami](docs/skorki.png).
 
-Program w stylu ClipX. Działa w tle, pamięta teksty, obrazy i pliki, a sterujesz nim z klawiatury. Jest po polsku i po angielsku.
+**Szybki start:** pobierz instalator z [najnowszego wydania](../../releases/latest), uruchom go i naciśnij `Ctrl+Shift+V`. Jeśli używasz ClipX, najpierw go zamknij, bo oba programy mają te same skróty.
 
-![Okno historii ClipEx](docs/okno-historii.png)
+<img src="docs/okno-historii.png" alt="Okno historii ClipEx" width="420">
 
-**Szybki start:** pobierz instalator z [najnowszego wydania](../../releases/latest), uruchom go i naciśnij `Ctrl+Shift+V`.
-Jeśli używasz ClipX, najpierw go zamknij, bo oba programy mają te same skróty.
+- [Instrukcja](docs/instrukcja.md)
+- [Historia zmian](CHANGELOG.md)
+- [Licencja](LICENCJA.txt): darmowe używanie, prywatnie i w firmie
+- [Dla programisty](docs/dla-programisty.md): budowa kodu i budowanie instalatora
 
-W ustawieniach jest 11 skórek: sześć kolorów i pięć z obrazkiem.
-
-![Skórki ClipEx](docs/skorki.png)
-
-## Jak powstał
-
-Kod, instalator i dokumentację wygenerował **Claude** (Anthropic) w Claude Code, według pomysłu i wskazówek autora projektu.
-
-## Co gdzie jest
-
-| Miejsce | Zawartość |
-|---|---|
-| [docs/instrukcja.md](docs/instrukcja.md) | instrukcja dla użytkownika: instalacja, skróty, prywatność (także jako HTML) |
-| [docs/dla-programisty.md](docs/dla-programisty.md) | budowa kodu, budowanie, wydawanie wersji, stan testów |
-| [CHANGELOG.md](CHANGELOG.md) | historia zmian |
-| [LICENCJA.txt](LICENCJA.txt) | licencja: darmowe używanie, prywatnie i w firmie |
-| `src/` | kod programu (C#, WPF, .NET 10) |
-| `instalator/` | kod instalatora i skrypt budujący |
-| `wydanie/` | gotowy instalator (powstaje przy budowaniu, nie ma go w repozytorium) |
+Program, rysunki i dokumentację wygenerował **Claude** (Anthropic) według pomysłu i wskazówek autora projektu.
