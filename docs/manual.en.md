@@ -57,6 +57,13 @@ The window starts on the second entry, because plain `Ctrl+V` already pastes the
 
 The left button shows the history. The right button opens a menu: pause recording, export, import, clear the history and settings.
 
+## Skins
+
+Choose one at the top of the settings. The change takes effect when you save, without a restart.
+
+- **Colours:** teal, blue, violet, raspberry, orange and graphite. Each has a light and a dark version, by default the same as Windows.
+- **With a picture:** night, Matrix, fast cars, sushi and anime. They have a drawing at the top of the history window and their own brightness.
+
 ## Privacy
 
 - Data is stored in `%APPDATA%\ClipEx`, encrypted with your Windows account key. The program does not send your data anywhere.
@@ -71,7 +78,7 @@ The left button shows the history. The right button opens a menu: pause recordin
 
 ## For administrators
 
-Silent installation: `ClipEx-1.4.1-instalator.exe /S`. Additional options: `/AUTOSTART`, `/DESKTOP`, `/LANG=en` or `/LANG=pl`, and `"/D=C:\folder"`. Using `/S` means you accept the licence.
+Silent installation: `ClipEx-1.5.0-instalator.exe /S`. Additional options: `/AUTOSTART`, `/DESKTOP`, `/LANG=en` or `/LANG=pl`, and `"/D=C:\folder"`. Using `/S` means you accept the licence.
 
 ## About
 

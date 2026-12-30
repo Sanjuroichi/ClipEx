@@ -13,13 +13,13 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Instalator ClipEx")]
 [assembly: AssemblyProduct("ClipEx")]
-[assembly: AssemblyVersion("1.4.1.0")]
+[assembly: AssemblyVersion("1.5.0.0")]
 // Bez tego .NET Framework włącza zgodność ze starymi wersjami i nie skaluje okna osobno na każdym monitorze.
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
 static class Program
 {
-    public const string Version = "1.4.1", ListFile = "pliki.txt";
+    public const string Version = "1.5.0", ListFile = "pliki.txt";
     const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\ClipEx";
     // Poprzednia nazwa programu (do wersji 1.2.0).

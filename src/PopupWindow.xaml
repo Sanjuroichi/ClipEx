@@ -53,6 +53,10 @@
       <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="3" Direction="270" Opacity="0.35"/></Border.Effect>
     </Border>
     <Border CornerRadius="10" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="1">
+      <DockPanel>
+      <Border x:Name="Banner" DockPanel.Dock="Top" Height="104" CornerRadius="9,9,0,0" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Visibility="Collapsed">
+        <Border.Background><ImageBrush x:Name="BannerImage" Stretch="UniformToFill" AlignmentX="Right" RenderOptions.BitmapScalingMode="HighQuality"/></Border.Background>
+      </Border>
       <Grid>
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
 
@@ -157,6 +161,7 @@
           </DockPanel>
         </Border>
       </Grid>
+      </DockPanel>
     </Border>
   </Grid>
 </Window>

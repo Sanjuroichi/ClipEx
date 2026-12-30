@@ -11,6 +11,10 @@ Program w stylu ClipX. Działa w tle, pamięta teksty, obrazy i pliki, a steruje
 **Szybki start:** pobierz instalator z [najnowszego wydania](../../releases/latest), uruchom go i naciśnij `Ctrl+Shift+V`.
 Jeśli używasz ClipX, najpierw go zamknij, bo oba programy mają te same skróty.
 
+W ustawieniach jest 11 skórek: sześć kolorów i pięć z obrazkiem.
+
+![Skórki ClipEx](docs/skorki.png)
+
 ## Jak powstał
 
 Kod, instalator i dokumentację wygenerował **Claude** (Anthropic) w Claude Code, według pomysłu i wskazówek autora projektu.

@@ -2,6 +2,15 @@
 
 Najnowsza wersja jest na górze. Numeracja: główna.funkcje.poprawki.
 
+## 1.5.0 – 2026-12-30
+
+### Dodane
+- Skórki w ustawieniach. Kolory: morska, niebieska, fioletowa, malinowa, pomarańczowa i grafitowa, każda jasna i ciemna. Z obrazkiem: nocna, Matrix, szybkie auta, sushi i anime.
+
+### Zmienione
+- Wygląd jest teraz na górze ustawień.
+- Szary tekst w skórce morskiej ma trochę większy kontrast.
+
 ## 1.4.1 – 2026-12-30
 
 ### Zmienione

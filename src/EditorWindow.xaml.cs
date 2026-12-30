@@ -13,7 +13,7 @@ public partial class EditorWindow : Window
     {
         InitializeComponent();
         var app = App.Current;
-        ThemeMode = Theme.Mode(app.Settings.Theme);
+        ThemeMode = Theme.Mode(app.Settings);
         _item = item;
         Title = item == null ? Lang.T("Nowy wpis stały", "New pinned entry") : Lang.T("Edycja wpisu", "Edit entry");
         if (item != null)

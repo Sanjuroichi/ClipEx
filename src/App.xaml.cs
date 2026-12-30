@@ -51,7 +51,7 @@ public partial class App : Application
         Lang.Apply(Settings.Language);
         Store = new HistoryStore(_dir, Settings.HistoryLimit, Settings.SaveHistory);
         Clip = new ClipboardService(Store, () => Settings);
-        Theme.Apply(Settings.Theme);
+        Theme.Apply(Settings);
 
         _hwnd = new HwndSource(new HwndSourceParameters("ClipEx.Komunikaty") { Width = 0, Height = 0, WindowStyle = 0 });
         _hwnd.AddHook(WndProc);
@@ -198,7 +198,7 @@ public partial class App : Application
         Store.Limit = s.HistoryLimit;
         Store.Trim();
         Store.SetPersist(s.SaveHistory);
-        Theme.Apply(s.Theme);
+        Theme.Apply(s);
         if (Lang.Apply(s.Language))
         {
             // Teksty okna i menu powstają przy tworzeniu, więc po zmianie języka budujemy je od nowa.

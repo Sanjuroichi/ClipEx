@@ -1,6 +1,8 @@
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using Microsoft.Win32;
 
 namespace ClipEx;
@@ -14,7 +16,7 @@ public partial class SettingsWindow : Window
     {
         InitializeComponent();
         var s = _app.Settings;
-        ThemeMode = Theme.Mode(s.Theme);
+        ThemeMode = Theme.Mode(s);
         KPopup.Text = s.HotkeyPopup; KPopup2.Text = s.HotkeyPopup2; KFind.Text = s.HotkeyFind; KPlain.Text = s.HotkeyPlain; KSearch.Text = s.HotkeySearch; KUrl.Text = s.HotkeyUrl;
         KPrevious.Text = s.HotkeyPrevious; KPop.Text = s.HotkeyPop; KAll.Text = s.HotkeyAll;
         Numbers.SelectedIndex = Math.Max(0, Array.IndexOf(NumberOptions, s.NumberModifiers));
@@ -26,10 +28,32 @@ public partial class SettingsWindow : Window
         Paste.IsChecked = s.AutoPaste; PreviewBox.IsChecked = s.ShowPreview;
         Position.SelectedIndex = (int)s.Position; ThemeBox.SelectedIndex = (int)s.Theme; LanguageBox.SelectedIndex = (int)s.Language;
         SearchUrl.Text = s.SearchUrl;
+        ThemeBox.SelectionChanged += (_, _) => DrawSkins();
+        DrawSkins();
+        Skins.SelectedIndex = (int)s.Skin;
         using var run = Registry.CurrentUser.OpenSubKey(RunKey);
         Autostart.IsChecked = run?.GetValue("ClipEx") != null;
         _app.Hotkeys.Clear(); // żeby dało się nacisnąć obecne skróty; wracają po zamknięciu okna
     }
+
+    /// <summary>Miniatury kolorów pokazują wybraną jasność, więc po jej zmianie rysują się od nowa.</summary>
+    void DrawSkins()
+    {
+        int selected = Skins.SelectedIndex;
+        Skins.Items.Clear();
+        foreach (var skin in Enum.GetValues<AppSkin>())
+        {
+            var tile = new StackPanel { Width = 122 };
+            tile.Children.Add(new Border { Height = 59, CornerRadius = new CornerRadius(6), Background = new ImageBrush(SkinArt.Tile(skin, Theme.IsDark(skin, (AppTheme)ThemeBox.SelectedIndex))) { Stretch = Stretch.UniformToFill } });
+            tile.Children.Add(new TextBlock { Text = Theme.Name(skin), FontSize = 12, TextAlignment = TextAlignment.Center, Margin = new Thickness(0, 3, 0, 0) });
+            var item = new ListBoxItem { Content = tile };
+            AutomationProperties.SetName(item, Theme.Name(skin));
+            Skins.Items.Add(item);
+        }
+        Skins.SelectedIndex = selected;
+    }
+
+    void Skins_SelectionChanged(object sender, SelectionChangedEventArgs e) => ThemeBox.IsEnabled = !Theme.HasArt((AppSkin)Math.Max(0, Skins.SelectedIndex));
 
     static readonly string[] NumberOptions = ["", "Win", "Ctrl+Win", "Ctrl+Alt"];
     TextBox[] KeyBoxes => [KPopup, KPopup2, KFind, KPlain, KSearch, KUrl, KPrevious, KPop, KAll];
@@ -70,7 +94,7 @@ public partial class SettingsWindow : Window
         s.ExcludedApps = [.. Excluded.Text.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
             .Select(x => x.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? x[..^4] : x)];
         s.AutoPaste = Paste.IsChecked == true; s.ShowPreview = PreviewBox.IsChecked == true;
-        s.Position = (PopupPosition)Position.SelectedIndex; s.Theme = (AppTheme)ThemeBox.SelectedIndex; s.Language = (AppLanguage)LanguageBox.SelectedIndex;
+        s.Position = (PopupPosition)Position.SelectedIndex; s.Theme = (AppTheme)ThemeBox.SelectedIndex; s.Skin = (AppSkin)Skins.SelectedIndex; s.Language = (AppLanguage)LanguageBox.SelectedIndex;
         s.SearchUrl = url;
 
         using (var run = Registry.CurrentUser.CreateSubKey(RunKey))

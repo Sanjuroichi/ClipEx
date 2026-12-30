@@ -101,7 +101,7 @@ public partial class PopupWindow : Window
         if (IsVisible) { Activate(); return; }
         var s = _app.Settings;
         _target = paste ? Native.GetForegroundWindow() : IntPtr.Zero;
-        Theme.Apply(s.Theme);
+        Theme.Apply(s);
         _searchMode = false;
         Search.Text = "";
         Help.Visibility = Visibility.Collapsed;
@@ -112,6 +112,7 @@ public partial class PopupWindow : Window
 
         var at = (paste && s.Position == PopupPosition.Caret ? Native.Caret(_target) : null) ?? Native.Cursor();
         var (work, k) = Native.MonitorAt(at);
+        ApplySkin((work.Bottom - work.Top) / k);
         int w = (int)(Width * k), h = (int)(Height * k), m = (int)(16 * k);
         int x = at.X - m, y = at.Y - m + (int)(6 * k);
         if (s.Position == PopupPosition.Center) { x = (work.Left + work.Right - w) / 2; y = (work.Top + work.Bottom - h) / 2; }
@@ -127,6 +128,17 @@ public partial class PopupWindow : Window
         Native.SetForegroundWindow(hwnd);
         Search.Focus();
         _opening = false;
+    }
+
+    /// <summary>Skórka z rysunkiem dodaje pasek u góry. Na niskim ekranie okno nie rośnie, tylko lista jest krótsza.</summary>
+    void ApplySkin(double room)
+    {
+        var skin = _app.Settings.Skin;
+        bool art = Theme.HasArt(skin);
+        Banner.Visibility = art ? Visibility.Visible : Visibility.Collapsed;
+        BannerImage.ImageSource = art ? SkinArt.Banner(skin) : null;
+        Height = art ? Math.Max(560, Math.Min(560 + SkinArt.Height, room)) : 560;
+        FontFamily = new FontFamily(skin == AppSkin.Matrix ? "Cascadia Mono, Consolas" : "Segoe UI");
     }
 
     void ApplyPreview()

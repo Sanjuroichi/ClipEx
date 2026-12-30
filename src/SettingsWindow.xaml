@@ -5,11 +5,34 @@
     <Style x:Key="H" TargetType="TextBlock"><Setter Property="FontSize" Value="17"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,18,0,8"/></Style>
     <Style x:Key="L" TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Margin" Value="0,0,12,0"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
     <Style x:Key="N" TargetType="TextBlock"><Setter Property="Opacity" Value="0.7"/><Setter Property="FontSize" Value="12"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Margin" Value="0,2,0,8"/></Style>
+    <Style x:Key="Skin" TargetType="ListBoxItem">
+      <Setter Property="Margin" Value="0,0,2,4"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+        <Border x:Name="b" CornerRadius="8" BorderThickness="2" BorderBrush="Transparent" Padding="3"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#808890"/></Trigger>
+          <Trigger Property="IsSelected" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
   </Window.Resources>
   <Grid>
     <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,0,24,0">
       <StackPanel>
+        <TextBlock Style="{StaticResource H}" Text="{l:T 'Wygląd', 'Appearance'}"/>
+        <ListBox x:Name="Skins" SelectionChanged="Skins_SelectionChanged" ItemContainerStyle="{StaticResource Skin}" Margin="-4,0,-8,0" AutomationProperties.Name="{l:T 'Skórka', 'Skin'}">
+          <!-- własny szablon, żeby kółko myszy przewijało całe ustawienia -->
+          <ListBox.Template><ControlTemplate TargetType="ListBox"><ItemsPresenter/></ControlTemplate></ListBox.Template>
+          <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
+        </ListBox>
+        <DockPanel Margin="0,8,0,0">
+          <ComboBox x:Name="ThemeBox" DockPanel.Dock="Right" Width="200"><ComboBoxItem Content="{l:T 'jak w Windows', 'same as Windows'}"/><ComboBoxItem Content="{l:T 'jasny', 'light'}"/><ComboBoxItem Content="{l:T 'ciemny', 'dark'}"/></ComboBox>
+          <TextBlock Style="{StaticResource L}" Text="{l:T 'Jasny czy ciemny', 'Light or dark'}"/>
+        </DockPanel>
+        <TextBlock x:Name="ThemeNote" Style="{StaticResource N}" Text="{l:T 'Dotyczy skórek kolorystycznych. Skórki z obrazkiem mają własną jasność.', 'Applies to colour skins. Picture skins have their own brightness.'}"/>
+
         <TextBlock Style="{StaticResource H}" Text="{l:T 'Skróty globalne', 'Global shortcuts'}"/>
         <TextBlock Style="{StaticResource N}" Text="{l:T 'Kliknij pole i naciśnij skrót. Backspace wyłącza skrót. Klawisz ` działa też bez Ctrl, Alt i Win, ale wtedy nie wpiszesz go w innych programach.', 'Click a field and press a shortcut. Backspace turns it off. The ` key also works without Ctrl, Alt or Win, but then you cannot type it in other programs.'}"/>
         <Grid x:Name="KeysGrid">
@@ -57,10 +80,6 @@
         <DockPanel Margin="0,8,0,0">
           <ComboBox x:Name="Position" DockPanel.Dock="Right" Width="200"><ComboBoxItem Content="{l:T 'przy kursorze myszy', 'at the mouse pointer'}"/><ComboBoxItem Content="{l:T 'przy kursorze tekstu', 'at the text cursor'}"/><ComboBoxItem Content="{l:T 'na środku ekranu', 'in the centre of the screen'}"/></ComboBox>
           <TextBlock Style="{StaticResource L}" Text="{l:T 'Miejsce okna historii', 'History window position'}"/>
-        </DockPanel>
-        <DockPanel Margin="0,8,0,0">
-          <ComboBox x:Name="ThemeBox" DockPanel.Dock="Right" Width="200"><ComboBoxItem Content="{l:T 'jak w Windows', 'same as Windows'}"/><ComboBoxItem Content="{l:T 'jasny', 'light'}"/><ComboBoxItem Content="{l:T 'ciemny', 'dark'}"/></ComboBox>
-          <TextBlock Style="{StaticResource L}" Text="{l:T 'Wygląd', 'Appearance'}"/>
         </DockPanel>
         <DockPanel Margin="0,8,0,0">
           <ComboBox x:Name="LanguageBox" DockPanel.Dock="Right" Width="200" AutomationProperties.Name="Język / Language"><ComboBoxItem Content="{l:T 'jak w Windows', 'same as Windows'}"/><ComboBoxItem Content="polski"/><ComboBoxItem Content="English"/></ComboBox>

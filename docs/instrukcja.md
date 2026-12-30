@@ -57,6 +57,13 @@ Okno zaczyna od drugiego wpisu, bo pierwszy i tak wkleja zwykłe `Ctrl+V`. Zmien
 
 Lewy przycisk pokazuje historię. Prawy otwiera menu: wstrzymanie zapamiętywania, eksport, import, czyszczenie historii i ustawienia.
 
+## Skórki
+
+Wybierzesz je w ustawieniach, na samej górze. Zmiana działa po zapisaniu, bez ponownego uruchamiania.
+
+- **Kolory:** morska, niebieska, fioletowa, malinowa, pomarańczowa i grafitowa. Każda ma wersję jasną i ciemną, domyślnie taką jak w Windows.
+- **Z obrazkiem:** nocna, Matrix, szybkie auta, sushi i anime. Mają rysunek u góry okna historii i własną jasność.
+
 ## Prywatność
 
 - Dane leżą w `%APPDATA%\ClipEx`, zaszyfrowane kluczem Twojego konta Windows. Program niczego nie wysyła.
@@ -70,7 +77,7 @@ Lewy przycisk pokazuje historię. Prawy otwiera menu: wstrzymanie zapamiętywani
 
 ## Dla administratora
 
-Instalacja cicha: `ClipEx-1.4.1-instalator.exe /S`. Dodatkowe opcje to `/AUTOSTART`, `/PULPIT`, `/LANG=pl` lub `/LANG=en` i `"/D=C:\folder"`. Użycie `/S` oznacza zgodę na licencję.
+Instalacja cicha: `ClipEx-1.5.0-instalator.exe /S`. Dodatkowe opcje to `/AUTOSTART`, `/PULPIT`, `/LANG=pl` lub `/LANG=en` i `"/D=C:\folder"`. Użycie `/S` oznacza zgodę na licencję.
 
 ## O programie
 

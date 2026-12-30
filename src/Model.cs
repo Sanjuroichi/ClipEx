@@ -108,6 +108,7 @@ public sealed class Settings
     public bool StartAtSecond { get; set; } = true;
     public PopupPosition Position { get; set; } = PopupPosition.Caret;
     public AppTheme Theme { get; set; } = AppTheme.System;
+    public AppSkin Skin { get; set; } = AppSkin.Teal;
     public AppLanguage Language { get; set; } = AppLanguage.System;
     public string HotkeyPopup { get; set; } = "Ctrl+Shift+V";
     public string HotkeyPopup2 { get; set; } = "`";
